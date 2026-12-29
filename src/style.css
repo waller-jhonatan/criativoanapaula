@@ -366,3 +366,7 @@ label.btn { cursor: pointer; }
 .cartao-foto .giro i { height: 92%; }
 .giro-detalhe { position: absolute; right: 10px; bottom: 10px; width: 38%; max-width: 210px; aspect-ratio: 1; border-radius: 18px; border: 1px solid var(--linha); background: var(--sup); overflow: hidden; pointer-events: none; }
 .giro-detalhe .ilustra svg { width: 150%; max-height: none; transform: translate(-4%, -22%); filter: none; }
+
+/* foto mostrada inteira (sem cortar), para artes com texto */
+.palco-foto.foto-inteira, .cartao-foto.foto-inteira img.foto-real { object-fit: contain; }
+.cartao-foto.foto-inteira::after { display: none; }
