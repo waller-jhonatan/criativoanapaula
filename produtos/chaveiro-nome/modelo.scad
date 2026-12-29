@@ -13,6 +13,7 @@ r_ext  = d_furo / 2 + 2.2;
 tm     = textmetrics(nome, size = 10, font = fonte);
 k      = largura / tm.size[0];
 h      = tm.size[1] * k;
+uniao  = 3.5 * k;
 cx     = -contorno - d_furo / 2 - 0.4;
 
 module texto() {
@@ -22,7 +23,8 @@ module texto() {
 module base() {
     linear_extrude(espessura) difference() {
         union() {
-            offset(r = contorno) texto();
+            // engorda e encolhe de volta: fecha o vão entre palavras (peça única)
+            offset(r = -uniao) offset(r = uniao + contorno) texto();
             hull() {
                 translate([cx, h / 2]) circle(r = r_ext);
                 translate([min(h * 0.3, largura * 0.2), h / 2]) circle(r = min(r_ext, h / 3));

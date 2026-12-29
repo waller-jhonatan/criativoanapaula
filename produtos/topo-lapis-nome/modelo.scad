@@ -17,6 +17,7 @@ piso_e_teto    = 2.3;   // material abaixo e acima do túnel, mm
 
 $fn = 64;
 bloco = diametro_lapis + 2 * piso_e_teto;
+uniao = tamanho_letra * 0.35; // fecha vãos de até ~2x este valor entre letras
 
 // O túnel fica no meio da faixa das letras minúsculas da fonte escolhida
 faixa = textmetrics("x", size = tamanho_letra, font = fonte).size[1];
@@ -25,6 +26,12 @@ tunel_y = faixa / 2;
 
 module letras2d() {
     text(nome, size = tamanho_letra, font = fonte);
+}
+
+// Contorno da base. Engorda além do contorno e depois encolhe de volta:
+// isso fecha o vão entre palavras e a peça sai sempre em um bloco só.
+module contorno2d() {
+    offset(r = -uniao) offset(r = uniao + contorno) letras2d();
 }
 
 // Perfil em gota: o teto inclinado imprime sem suporte
@@ -44,7 +51,7 @@ module tunel() {
 
 module base() {
     difference() {
-        linear_extrude(bloco) offset(r = contorno) letras2d();
+        linear_extrude(bloco) contorno2d();
         tunel();
     }
 }
