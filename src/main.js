@@ -250,7 +250,7 @@ function paginaDetalhe(produto) {
         ${produto.videoUrl
           ? `<button class="mini mini-video ativo" data-foto-url="${h(produto.videoUrl)}" aria-label="Ver o vídeo"><img src="${h(produto.fotosUrl[0])}" alt=""><b>▶</b></button>`
           : ''}
-        ${(produto.capaSoNoCartao ? [] : produto.fotosUrl).map((u, i) => `<button class="mini ${i === 0 && !produto.videoUrl ? 'ativo' : ''}" data-foto-url="${h(u)}" aria-label="Foto ${i + 1}"><img src="${h(u)}" alt=""></button>`).join('')}
+        ${(produto.capaSoNoCartao ? produto.fotosUrl.slice(1) : produto.fotosUrl).map((u, i) => `<button class="mini ${i === 0 && !produto.videoUrl ? 'ativo' : ''}" data-foto-url="${h(u)}" aria-label="Foto ${i + 1}"><img src="${h(u)}" alt=""></button>`).join('')}
         <button class="mini mini-3d" data-foto-url="" aria-label="${produto.sem3d ? 'Ver o desenho' : 'Ver em 3D'}">${icone.cubo}<span>${produto.giroUrl ? '360°' : produto.sem3d ? 'Cor' : '3D'}</span></button>
       </div>` : ''}
     </section>
