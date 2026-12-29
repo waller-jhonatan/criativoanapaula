@@ -54,3 +54,30 @@ export function baixar(bytes, nome, tipo = 'application/octet-stream') {
   a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
+
+/**
+ * Junta as partes num único STL binário SEM fundi-las: cada parte continua
+ * sendo um corpo fechado dentro do arquivo, e o fatiador consegue separá-las.
+ */
+export function criarSTL(partes) {
+  const total = partes.reduce((n, p) => n + p.posicoes.length / 9, 0);
+  const buf = new ArrayBuffer(84 + total * 50);
+  const dv = new DataView(buf);
+  dv.setUint32(80, total, true);
+  let o = 84;
+  for (const p of partes) {
+    const v = p.posicoes;
+    for (let i = 0; i < v.length; i += 9) {
+      // normal do triângulo
+      const ax = v[i + 3] - v[i], ay = v[i + 4] - v[i + 1], az = v[i + 5] - v[i + 2];
+      const bx = v[i + 6] - v[i], by = v[i + 7] - v[i + 1], bz = v[i + 8] - v[i + 2];
+      let nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
+      const m = Math.hypot(nx, ny, nz) || 1;
+      dv.setFloat32(o, nx / m, true); dv.setFloat32(o + 4, ny / m, true); dv.setFloat32(o + 8, nz / m, true);
+      o += 12;
+      for (let j = 0; j < 9; j++, o += 4) dv.setFloat32(o, v[i + j], true);
+      o += 2;
+    }
+  }
+  return new Uint8Array(buf);
+}

@@ -2,7 +2,7 @@
 import { config, valoresPadrao, normalizar, construir, limparTexto, textoValor, filamento } from './catalogo.js';
 import { Viewer } from './viewer.js';
 import { criar3MF } from './export3mf.js';
-import { novoCodigo, linkDoPedido, mensagem, urlWhatsApp, nomeArquivo, baixar } from './pedido.js';
+import { novoCodigo, linkDoPedido, mensagem, urlWhatsApp, nomeArquivo, baixar, criarSTL } from './pedido.js';
 import { h, icone } from './ui.js';
 
 // Tipo oficial do 3MF. Por dentro o 3MF é um zip, e alguns apps de mensagem
@@ -87,7 +87,7 @@ export function paginaProduto(app, produto, consulta) {
         <ul class="impressao" id="impressao" hidden></ul>
         <div class="producao-acoes">
           <button class="btn btn-escuro btn-p" id="baixar-3mf">Baixar .3mf (duas cores)</button>
-          ${produto.partes.map((parte, i) => `<button class="btn btn-fantasma btn-p" data-stl="${i}">Baixar .stl${produto.partes.length > 1 ? ' · ' + h(parte.rotulo) : ''}</button>`).join('')}
+          <button class="btn btn-fantasma btn-p" id="baixar-stl">Baixar .stl${produto.partes.length > 1 ? ' (cores em corpos separados)' : ''}</button>
         </div>
       </div>` : ''}
       <span class="sobre">${h(produto.categoria || '')} · ${produto.personalizavel ? 'Personalizável' : 'Produto pronto'}</span>
@@ -158,7 +158,7 @@ export function paginaProduto(app, produto, consulta) {
     const el = $('#impressao');
     if (!el) return;
     const linhas = ['Bambu Lab A1 · bico 0,4 mm · camada 0,16 ou 0,20 mm · sem suporte'];
-    if (partes.length > 1) linhas.push('O .3mf já vem com cada parte no seu filamento. Nos .stl, cada cor é um arquivo: abra os dois juntos no Bambu Studio e aceite carregar como um objeto de várias peças.');
+    if (partes.length > 1) linhas.push('O .3mf já vem com cada parte no seu filamento. O .stl é um arquivo só, com base e letras em corpos separados: no Bambu Studio, botão direito na peça → Dividir → Em peças, e escolha o filamento das letras.');
     if (partes.length > 1) {
       let z = Infinity;
       const v = partes[1].posicoes;
@@ -287,14 +287,11 @@ export function paginaProduto(app, produto, consulta) {
     if (!partesAtuais) return;
     baixar(criar3MF(partesAtuais, `${produto.nome} · ${pedido}`), nomeArquivo(produto, valores, pedido, '3mf'), TIPO_3MF);
   });
-  // Um STL por cor: o formato não guarda cor, então cada parte vai num arquivo.
-  // Os arquivos usam as mesmas coordenadas e se encaixam ao abrir juntos no fatiador.
-  app.querySelector('.producao-acoes')?.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-stl]');
-    if (!b || !partesAtuais) return;
-    const parte = partesAtuais[+b.dataset.stl];
-    const sufixo = partesAtuais.length > 1 ? '_' + String(parte.rotulo).normalize('NFD').replace(/[^\w]+/g, '').toLowerCase() : '';
-    baixar(parte.bruto, nomeArquivo(produto, valores, pedido, 'stl').replace(/\.stl$/, sufixo + '.stl'), 'model/stl');
+  // STL único: base e letras ficam como corpos separados dentro do mesmo arquivo
+  // (STL não guarda cor; no fatiador usa-se "dividir em peças" para pintar cada uma).
+  $('#baixar-stl')?.addEventListener('click', () => {
+    if (!partesAtuais) return;
+    baixar(criarSTL(partesAtuais), nomeArquivo(produto, valores, pedido, 'stl'), 'model/stl');
   });
 
   gerar();

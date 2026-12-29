@@ -18,8 +18,9 @@ npm run build    # gera a pasta dist/ (site estático, hospede em qualquer lugar
 - O pedido abre o WhatsApp da loja com a mensagem pronta: produto, todas as escolhas,
   tamanho final e um **link do pedido**.
 - Ao abrir o link do pedido, a loja vê o mesmo modelo e baixa o **.3mf** (projeto no formato do
-  Bambu Studio: base no filamento 1 e letras no filamento 2) ou os **.stl**, um arquivo por cor (STL não
-  guarda cor; abra os dois juntos no fatiador e carregue como um objeto de várias peças).
+  Bambu Studio: base no filamento 1 e letras no filamento 2) ou o **.stl**, um arquivo só com base e letras
+  em corpos separados (STL não guarda cor: no Bambu Studio, botão direito → Dividir → Em peças,
+  e escolha o filamento das letras).
 - No celular, depois de enviar a mensagem, o cliente também pode anexar o `.3mf` na conversa
   (botão "Anexar o arquivo 3D"). Desligue em `loja.config.json` → `anexarArquivo: false`.
 
