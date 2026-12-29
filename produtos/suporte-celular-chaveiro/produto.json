@@ -8,6 +8,7 @@
   "preco": null,
   "tamanho": "Para celular com capa de 11,5 a 13 mm",
   "credito": "Design: mgm86 (MakerWorld).",
+  "fotos": ["foto-1.jpg", "foto-2.jpg"],
   "giro": { "arquivo": "giro.webp", "quadros": 24, "colunas": 6, "cor": "cor", "inicio": 4 },
   "ilustracao": {
     "arquivo": "ilustracao.svg",
