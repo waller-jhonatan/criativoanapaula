@@ -5,6 +5,10 @@ import { criar3MF } from './export3mf.js';
 import { novoCodigo, linkDoPedido, mensagem, urlWhatsApp, nomeArquivo, baixar } from './pedido.js';
 import { h, icone } from './ui.js';
 
+// Tipo oficial do 3MF. Por dentro o 3MF é um zip, e alguns apps de mensagem
+// trocam a extensão para .zip quando não reconhecem o tipo do arquivo.
+const TIPO_3MF = 'application/vnd.ms-package.3dmanufacturing-3dmodel+xml';
+
 const mm = (n) => (Math.round(n * 10) / 10).toString().replace('.', ',');
 
 function controle(p, v, amostra) {
@@ -270,7 +274,7 @@ export function paginaProduto(app, produto, consulta) {
     $('#anexar').hidden = true;
     if (config.anexarArquivo && produto.tipo !== 'fixo' && partesAtuais && navigator.canShare) {
       const bytes = criar3MF(partesAtuais, `${produto.nome} · ${codigo}`);
-      const f = new File([bytes], nomeArquivo(produto, valores, codigo, '3mf'), { type: 'model/3mf' });
+      const f = new File([bytes], nomeArquivo(produto, valores, codigo, '3mf'), { type: TIPO_3MF });
       if (navigator.canShare({ files: [f] })) { arquivo = f; $('#anexar').hidden = false; }
     }
   });
@@ -281,7 +285,7 @@ export function paginaProduto(app, produto, consulta) {
   /* ---------- modo produção (link aberto pela loja) ---------- */
   $('#baixar-3mf')?.addEventListener('click', () => {
     if (!partesAtuais) return;
-    baixar(criar3MF(partesAtuais, `${produto.nome} · ${pedido}`), nomeArquivo(produto, valores, pedido, '3mf'), 'model/3mf');
+    baixar(criar3MF(partesAtuais, `${produto.nome} · ${pedido}`), nomeArquivo(produto, valores, pedido, '3mf'), TIPO_3MF);
   });
   $('#baixar-stl')?.addEventListener('click', async (e) => {
     e.target.disabled = true;

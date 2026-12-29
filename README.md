@@ -23,6 +23,10 @@ npm run build    # gera a pasta dist/ (site estático, hospede em qualquer lugar
 - No celular, depois de enviar a mensagem, o cliente também pode anexar o `.3mf` na conversa
   (botão "Anexar o arquivo 3D"). Desligue em `loja.config.json` → `anexarArquivo: false`.
 
+> **Arquivo chegou como `.3mf.zip`?** Todo 3MF é um zip por dentro, e o WhatsApp às vezes acrescenta
+> `.zip` ao nome. O arquivo está inteiro: apague o `.zip` do final do nome (não descompacte) ou
+> baixe o `.3mf` direto pelo link do pedido.
+>
 > O WhatsApp não permite anexar arquivo automaticamente por link. Por isso o pedido leva o
 > link que recria o modelo. Para o arquivo chegar sozinho na conversa seria preciso a API do
 > WhatsApp Business ou um armazenamento de arquivos.
