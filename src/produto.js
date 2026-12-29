@@ -87,7 +87,7 @@ export function paginaProduto(app, produto, consulta) {
         <ul class="impressao" id="impressao" hidden></ul>
         <div class="producao-acoes">
           <button class="btn btn-escuro btn-p" id="baixar-3mf">Baixar .3mf (duas cores)</button>
-          <button class="btn btn-fantasma btn-p" id="baixar-stl">Baixar .stl (uma cor só)</button>
+          ${produto.partes.map((parte, i) => `<button class="btn btn-fantasma btn-p" data-stl="${i}">Baixar .stl${produto.partes.length > 1 ? ' · ' + h(parte.rotulo) : ''}</button>`).join('')}
         </div>
       </div>` : ''}
       <span class="sobre">${h(produto.categoria || '')} · ${produto.personalizavel ? 'Personalizável' : 'Produto pronto'}</span>
@@ -158,7 +158,7 @@ export function paginaProduto(app, produto, consulta) {
     const el = $('#impressao');
     if (!el) return;
     const linhas = ['Bambu Lab A1 · bico 0,4 mm · camada 0,16 ou 0,20 mm · sem suporte'];
-    if (partes.length > 1) linhas.push('Use o .3mf para imprimir em duas cores: cada parte já vem no seu filamento. O .stl é a peça inteira, sem cor.');
+    if (partes.length > 1) linhas.push('O .3mf já vem com cada parte no seu filamento. Nos .stl, cada cor é um arquivo: abra os dois juntos no Bambu Studio e aceite carregar como um objeto de várias peças.');
     if (partes.length > 1) {
       let z = Infinity;
       const v = partes[1].posicoes;
@@ -287,12 +287,14 @@ export function paginaProduto(app, produto, consulta) {
     if (!partesAtuais) return;
     baixar(criar3MF(partesAtuais, `${produto.nome} · ${pedido}`), nomeArquivo(produto, valores, pedido, '3mf'), TIPO_3MF);
   });
-  $('#baixar-stl')?.addEventListener('click', async (e) => {
-    e.target.disabled = true;
-    try {
-      const [inteiro] = await construir(produto, valores, { inteiro: true });
-      baixar(inteiro.bruto, nomeArquivo(produto, valores, pedido, 'stl'), 'model/stl');
-    } finally { e.target.disabled = false; }
+  // Um STL por cor: o formato não guarda cor, então cada parte vai num arquivo.
+  // Os arquivos usam as mesmas coordenadas e se encaixam ao abrir juntos no fatiador.
+  app.querySelector('.producao-acoes')?.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-stl]');
+    if (!b || !partesAtuais) return;
+    const parte = partesAtuais[+b.dataset.stl];
+    const sufixo = partesAtuais.length > 1 ? '_' + String(parte.rotulo).normalize('NFD').replace(/[^\w]+/g, '').toLowerCase() : '';
+    baixar(parte.bruto, nomeArquivo(produto, valores, pedido, 'stl').replace(/\.stl$/, sufixo + '.stl'), 'model/stl');
   });
 
   gerar();
