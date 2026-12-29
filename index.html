@@ -6,6 +6,16 @@
     <meta name="theme-color" content="#0B0A12" />
     <meta name="description" content="Catálogo de peças impressas em 3D que você personaliza na hora: escolha o nome, o tamanho e as cores e peça pelo WhatsApp." />
     <title>Criativo Ana Paula · Impressão 3D sob medida</title>
+    <script>
+      // define o tema antes de desenhar a página: escolha salva ou preferência do aparelho
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('cap:tema'); } catch (e) {}
+        if (t !== 'claro' && t !== 'escuro') t = matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro';
+        document.documentElement.dataset.tema = t;
+        if (t === 'claro') document.querySelector('meta[name=theme-color]').setAttribute('content', '#F6F3FC');
+      })();
+    </script>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237C3AED'/%3E%3Cpath d='M32 12 50 22v20L32 52 14 42V22z' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M14 22l18 10 18-10M32 32v20' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E" />
   </head>
   <body>

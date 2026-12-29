@@ -63,7 +63,7 @@ export function paginaProduto(app, produto, consulta) {
   <header class="topo topo-interno">
     <a class="redondo" href="#/p/${h(produto.id)}" aria-label="Voltar para os detalhes">${icone.voltar}</a>
     <strong>Personalizar</strong>
-    <span class="redondo redondo-vazio"></span>
+    <button class="redondo tema" data-tema-alternar aria-label="Alternar entre tema claro e escuro"><span class="lua">${icone.lua}</span><span class="sol">${icone.sol}</span></button>
   </header>
   <main class="produto">
     <section class="produto-palco">

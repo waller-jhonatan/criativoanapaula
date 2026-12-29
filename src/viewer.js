@@ -7,7 +7,7 @@ function texturaMesa() {
   const c = document.createElement('canvas');
   c.width = c.height = 1024;
   const g = c.getContext('2d');
-  g.strokeStyle = 'rgba(235,225,255,0.2)';
+  g.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--grade').trim() || 'rgba(235,225,255,0.2)';
   g.lineWidth = 2;
   for (let i = 0; i <= 1024; i += 32) {
     g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 1024); g.stroke();
@@ -80,6 +80,14 @@ export class Viewer {
       this.controls.addEventListener('start', () => { clearTimeout(volta); this.controls.autoRotate = false; });
       this.controls.addEventListener('end', () => { if (girar) volta = setTimeout(() => (this.controls.autoRotate = true), 5000); });
     }
+
+    // ao trocar o tema, redesenha a grade da mesa na cor certa
+    this.aoMudarTema = () => {
+      this.mesa.material.map.dispose();
+      this.mesa.material.map = texturaMesa();
+      if (!this.controls.enabled) this.renderer.render(this.scene, this.camera);
+    };
+    window.addEventListener('temamudou', this.aoMudarTema);
 
     this.vivo = true;
     this.ro = new ResizeObserver(() => this.redimensionar());
@@ -179,6 +187,7 @@ export class Viewer {
 
   destruir() {
     this.vivo = false;
+    window.removeEventListener('temamudou', this.aoMudarTema);
     this.ro.disconnect();
     this.controls.dispose();
     for (const m of this.grupo.children) { m.geometry.dispose(); m.material.dispose(); }

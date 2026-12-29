@@ -36,6 +36,18 @@ const botaoFav = (p, classe = '') => `<button class="fav ${classe}" data-fav="${
 
 const precoTexto = (p) => (typeof p.preco === 'number' ? p.preco.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : 'Sob consulta');
 
+/* ---------- tema claro / escuro ---------- */
+// O tema inicial é definido no index.html (escolha salva ou preferência do aparelho).
+const botaoTema = () => `<button class="redondo tema" data-tema-alternar aria-label="Alternar entre tema claro e escuro"><span class="lua">${icone.lua}</span><span class="sol">${icone.sol}</span></button>`;
+app.addEventListener('click', (e) => {
+  if (!e.target.closest('[data-tema-alternar]')) return;
+  const novo = document.documentElement.dataset.tema === 'claro' ? 'escuro' : 'claro';
+  document.documentElement.dataset.tema = novo;
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', novo === 'claro' ? '#F6F3FC' : '#0B0A12');
+  try { localStorage.setItem('cap:tema', novo); } catch {}
+  window.dispatchEvent(new Event('temamudou'));
+});
+
 /* ---------- partes fixas da interface ---------- */
 function cabecalho(busca = '') {
   return `
@@ -45,6 +57,7 @@ function cabecalho(busca = '') {
       <span class="marca-nome">${h(config.nome)}</span>
     </a>
     <label class="busca">${icone.busca}<input id="busca" type="search" placeholder="Buscar peças…" value="${h(busca)}" autocomplete="off" aria-label="Buscar peças"></label>
+    ${botaoTema()}
   </header>`;
 }
 
@@ -226,7 +239,7 @@ function paginaDetalhe(produto) {
   <header class="topo topo-interno">
     <a class="redondo" href="#/catalogo" aria-label="Voltar para o catálogo">${icone.voltar}</a>
     <strong>Detalhes</strong>
-    ${botaoFav(produto, 'redondo')}
+    <span class="topo-acoes">${botaoTema()}${botaoFav(produto, 'redondo')}</span>
   </header>
   <main class="detalhe">
     <section class="detalhe-palco">
