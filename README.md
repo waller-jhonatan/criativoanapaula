@@ -1,0 +1,129 @@
+# Criativo Ana Paula · catálogo 3D
+
+Catálogo de peças impressas em 3D que o cliente personaliza na tela (nome, medidas, cores),
+vê em 3D e pede pelo WhatsApp. O modelo é gerado no próprio navegador — não há servidor.
+
+## Rodar
+
+```bash
+npm install
+npm run dev      # abre em http://localhost:5173
+npm run build    # gera a pasta dist/ (site estático, hospede em qualquer lugar)
+```
+
+## Como funciona
+
+- Cada produto personalizável é um arquivo **OpenSCAD** (`.scad`). O site roda o OpenSCAD
+  em WebAssembly e troca as variáveis do arquivo pelas escolhas do cliente.
+- O pedido abre o WhatsApp da loja com a mensagem pronta: produto, todas as escolhas,
+  tamanho final e um **link do pedido**.
+- Ao abrir o link do pedido, a loja vê o mesmo modelo e baixa o **.3mf** (base e letras
+  como partes separadas e coloridas, pronto para multicor) ou o **.stl**.
+- No celular, depois de enviar a mensagem, o cliente também pode anexar o `.3mf` na conversa
+  (botão "Anexar o arquivo 3D"). Desligue em `loja.config.json` → `anexarArquivo: false`.
+
+> O WhatsApp não permite anexar arquivo automaticamente por link. Por isso o pedido leva o
+> link que recria o modelo. Para o arquivo chegar sozinho na conversa seria preciso a API do
+> WhatsApp Business ou um armazenamento de arquivos.
+
+## Configuração da loja — `loja.config.json`
+
+| Campo | O que é |
+| --- | --- |
+| `whatsapp` | Número que recebe os pedidos, com DDI e DDD (`5531999048276`) |
+| `prefixoPedido` | Prefixo do código do pedido (`CAP-7F3K`) |
+| `filamentos` | Cores disponíveis (id, nome, hex). Tire ou acrescente conforme o estoque |
+| `fontes` | Fontes oferecidas. O arquivo `.ttf` fica em `public/fonts/` |
+
+## Adicionar um produto
+
+Crie uma pasta em `produtos/` (o nome da pasta vira o endereço) com um `produto.json`.
+O catálogo encontra a pasta sozinho.
+
+### Produto personalizável (OpenSCAD)
+
+```
+produtos/meu-produto/
+  produto.json
+  modelo.scad
+```
+
+```json
+{
+  "nome": "Meu produto",
+  "resumo": "Frase curta do cartão.",
+  "descricao": "Texto da página.",
+  "categoria": "Decoração",
+  "tipo": "parametrico",
+  "modelo": "modelo.scad",
+  "ordem": 5,
+  "preco": 25,
+  "partes": [
+    { "id": "base", "rotulo": "Base", "cor": "cor_base" },
+    { "id": "letters", "rotulo": "Letras", "cor": "cor_letras" }
+  ],
+  "parametros": [
+    { "id": "nome", "tipo": "texto", "rotulo": "Nome", "padrao": "Ana", "max": 12 },
+    { "id": "fonte", "tipo": "fonte", "rotulo": "Estilo da letra", "padrao": "Pacifico" },
+    { "id": "largura", "tipo": "numero", "rotulo": "Largura", "min": 30, "max": 90, "passo": 1, "unidade": "mm", "padrao": 55 },
+    { "id": "furos", "tipo": "opcao", "rotulo": "Furos", "padrao": "nenhum",
+      "opcoes": [ { "valor": "nenhum", "rotulo": "Sem furos" }, { "valor": "laterais", "rotulo": "Dois furos" } ] },
+    { "id": "moldura", "tipo": "booleano", "rotulo": "Moldura", "padrao": true },
+    { "id": "cor_base", "tipo": "cor", "rotulo": "Cor da base", "padrao": "azul" },
+    { "id": "cor_letras", "tipo": "cor", "rotulo": "Cor das letras", "padrao": "branco" }
+  ]
+}
+```
+
+Regras:
+
+- O `id` de cada parâmetro é o **nome da variável no `.scad`**. O site sobrescreve o valor.
+  Parâmetros do tipo `cor` não vão para o modelo (só pintam a prévia e entram no pedido).
+- `partes` é opcional e serve para peças de mais de uma cor. O `.scad` precisa ter a variável
+  `part` e desenhar só aquela parte quando `part == "<id>"` (e tudo quando `part == "all"`).
+  Veja `produtos/chaveiro-nome/modelo.scad`.
+- `preco` é opcional. Sem ele aparece "Combinado no WhatsApp".
+- `capa` é opcional (ex.: `"capa": "foto.jpg"` na mesma pasta). Sem capa, a foto do cartão
+  é renderizada a partir do próprio modelo.
+- `textmetrics()` está ligado: dá para medir o texto e fazê-lo caber numa largura/altura
+  (veja `produtos/plaquinha-nome/modelo.scad`).
+
+### Produto pronto (sem personalização de forma)
+
+```json
+{
+  "nome": "Porta-lápis espiral",
+  "tipo": "fixo",
+  "arquivo": "modelo.stl",
+  "parametros": [ { "id": "cor", "tipo": "cor", "rotulo": "Cor", "padrao": "verde" } ]
+}
+```
+
+Coloque o `.stl` (binário) na pasta. `parametros` pode ficar vazio.
+
+### Personalizar em cima de um STL pronto
+
+Para gravar um nome sobre um modelo que você já tem em STL, use um `.scad` que importa o STL
+e liste o arquivo em `arquivos`:
+
+```json
+{ "tipo": "parametrico", "modelo": "modelo.scad", "arquivos": ["base.stl"] }
+```
+
+```scad
+nome = "Ana"; fonte = "Lilita One";
+import("/base.stl");
+translate([0, 0, 10]) linear_extrude(1.2) text(nome, size = 8, font = fonte, halign = "center");
+```
+
+## Testar um link de pedido
+
+Qualquer página de produto com `&pedido=TESTE` no endereço mostra os botões de download:
+`#/p/chaveiro-nome?nome=Ana&pedido=TESTE`
+
+## Créditos e licenças
+
+- Topo de lápis: adaptado de "Chaveiro Paramétrico com Nome em Relevo", de Rodrigo Castro (CC-BY).
+  O original está em `produtos/topo-lapis-nome/original-rodrigo-castro.scad`.
+- [OpenSCAD WASM](https://github.com/openscad/openscad-wasm) (GPL-2.0-or-later), usado sem modificações.
+- Fontes em `public/fonts/`: Comic Neue, Lilita One, Pacifico, Titan One, Lobster (SIL OFL) e Chewy (Apache 2.0).

@@ -1,0 +1,27 @@
+{
+  "nome": "Criativo Ana Paula",
+  "slogan": "Impressão 3D sob medida",
+  "whatsapp": "5531999048276",
+  "prefixoPedido": "CAP",
+  "anexarArquivo": true,
+  "filamentos": [
+    { "id": "branco", "nome": "Branco", "hex": "#F4F1EA" },
+    { "id": "preto", "nome": "Preto", "hex": "#26242A" },
+    { "id": "azul", "nome": "Azul", "hex": "#2447E0" },
+    { "id": "celeste", "nome": "Azul claro", "hex": "#6CC4F5" },
+    { "id": "verde", "nome": "Verde", "hex": "#1FA971" },
+    { "id": "amarelo", "nome": "Amarelo", "hex": "#FFC62B" },
+    { "id": "laranja", "nome": "Laranja", "hex": "#FF7A1A" },
+    { "id": "vermelho", "nome": "Vermelho", "hex": "#E5322D" },
+    { "id": "rosa", "nome": "Rosa", "hex": "#FF6FA9" },
+    { "id": "lilas", "nome": "Lilás", "hex": "#A07BEA" }
+  ],
+  "fontes": [
+    { "id": "Comic Neue:style=Bold", "nome": "Divertida", "css": "Comic Neue", "peso": 700, "arquivo": "ComicNeue-Bold.ttf" },
+    { "id": "Lilita One", "nome": "Gordinha", "css": "Lilita One", "arquivo": "LilitaOne-Regular.ttf" },
+    { "id": "Pacifico", "nome": "Cursiva", "css": "Pacifico", "arquivo": "Pacifico-Regular.ttf" },
+    { "id": "Chewy", "nome": "Desenho", "css": "Chewy", "arquivo": "Chewy-Regular.ttf" },
+    { "id": "Titan One", "nome": "Forte", "css": "Titan One", "arquivo": "TitanOne-Regular.ttf" },
+    { "id": "Lobster", "nome": "Clássica", "css": "Lobster", "arquivo": "Lobster-Regular.ttf" }
+  ]
+}

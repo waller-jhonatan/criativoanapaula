@@ -1,0 +1,27 @@
+{
+  "nome": "Plaquinha com nome",
+  "resumo": "Para porta, mesa, gaveta ou mochila. Você define a largura e a altura.",
+  "descricao": "Uma plaquinha com o nome em relevo no tamanho que você precisar. Mude a largura e a altura à vontade: o texto se ajusta sozinho para caber.",
+  "categoria": "Decoração",
+  "tipo": "parametrico",
+  "modelo": "modelo.scad",
+  "ordem": 2,
+  "preco": null,
+  "partes": [
+    { "id": "base", "rotulo": "Placa", "cor": "cor_base" },
+    { "id": "letters", "rotulo": "Letras", "cor": "cor_letras" }
+  ],
+  "parametros": [
+    { "id": "nome", "tipo": "texto", "rotulo": "Nome", "padrao": "Ana Paula", "max": 18 },
+    { "id": "fonte", "tipo": "fonte", "rotulo": "Estilo da letra", "padrao": "Lilita One" },
+    { "id": "largura", "tipo": "numero", "rotulo": "Largura", "min": 50, "max": 180, "passo": 5, "unidade": "mm", "padrao": 90 },
+    { "id": "altura", "tipo": "numero", "rotulo": "Altura", "min": 20, "max": 80, "passo": 1, "unidade": "mm", "padrao": 35 },
+    { "id": "espessura", "tipo": "numero", "rotulo": "Espessura", "min": 2, "max": 5, "passo": 0.5, "unidade": "mm", "padrao": 3 },
+    { "id": "cantos", "tipo": "numero", "rotulo": "Cantos arredondados", "min": 0.5, "max": 16, "passo": 0.5, "unidade": "mm", "padrao": 6 },
+    { "id": "moldura", "tipo": "booleano", "rotulo": "Moldura em relevo", "padrao": true },
+    { "id": "furos", "tipo": "opcao", "rotulo": "Furos para fixar", "padrao": "nenhum",
+      "opcoes": [ { "valor": "nenhum", "rotulo": "Sem furos" }, { "valor": "laterais", "rotulo": "Dois furos" } ] },
+    { "id": "cor_base", "tipo": "cor", "rotulo": "Cor da placa", "padrao": "rosa" },
+    { "id": "cor_letras", "tipo": "cor", "rotulo": "Cor das letras", "padrao": "branco" }
+  ]
+}
