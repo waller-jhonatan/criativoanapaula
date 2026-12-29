@@ -248,7 +248,7 @@ function paginaDetalhe(produto) {
       ${produto.fotosUrl.length ? `
       <div class="galeria" role="group" aria-label="Fotos e modelo 3D">
         ${produto.fotosUrl.map((u, i) => `<button class="mini ${i === 0 ? 'ativo' : ''}" data-foto-url="${h(u)}" aria-label="Foto ${i + 1}"><img src="${h(u)}" alt=""></button>`).join('')}
-        <button class="mini mini-3d" data-foto-url="" aria-label="${produto.sem3d ? 'Ver o desenho' : 'Ver em 3D'}">${icone.cubo}<span>${produto.sem3d ? 'Cor' : '3D'}</span></button>
+        <button class="mini mini-3d" data-foto-url="" aria-label="${produto.sem3d ? 'Ver o desenho' : 'Ver em 3D'}">${icone.cubo}<span>${produto.giroUrl ? '360°' : produto.sem3d ? 'Cor' : '3D'}</span></button>
       </div>` : ''}
     </section>
     <section class="detalhe-texto">

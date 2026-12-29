@@ -8,6 +8,7 @@
   "preco": null,
   "tamanho": "13,5 cm de altura",
   "credito": "Design: SabreDesign (MakerWorld).",
+  "fotos": ["foto-1.jpg", "foto-2.jpg"],
   "giro": { "arquivo": "giro.webp", "quadros": 24, "colunas": 6, "cor": "cor", "inicio": 9 },
   "ilustracao": { "arquivo": "ilustracao.svg", "cores": { "c1": "cor" } },
   "original": {
@@ -16,6 +17,6 @@
     "cores": [{ "param": "cor", "filamento": 1 }]
   },
   "parametros": [
-    { "id": "cor", "tipo": "cor", "rotulo": "Cor", "padrao": "branco" }
+    { "id": "cor", "tipo": "cor", "rotulo": "Cor", "padrao": "vermelho" }
   ]
 }
