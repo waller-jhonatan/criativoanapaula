@@ -10,6 +10,8 @@
   "credito": "Design: SabreDesign (MakerWorld).",
   "fotos": ["foto-1.jpg"],
   "video": "video.mp4",
+  "fotoInteira": true,
+  "fotoFundo": "#16241A",
   "giro": { "arquivo": "giro.webp", "quadros": 24, "colunas": 6, "cor": "cor", "inicio": 9 },
   "ilustracao": { "arquivo": "ilustracao.svg", "cores": { "c1": "cor" } },
   "original": {

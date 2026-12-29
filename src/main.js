@@ -249,7 +249,8 @@ function paginaDetalhe(produto) {
       <div class="galeria" role="group" aria-label="Fotos e modelo 3D">
         ${produto.videoUrl
           ? `<button class="mini mini-video ativo" data-foto-url="${h(produto.videoUrl)}" aria-label="Ver o vídeo"><img src="${h(produto.fotosUrl[0])}" alt=""><b>▶</b></button>`
-          : produto.fotosUrl.map((u, i) => `<button class="mini ${i === 0 ? 'ativo' : ''}" data-foto-url="${h(u)}" aria-label="Foto ${i + 1}"><img src="${h(u)}" alt=""></button>`).join('')}
+          : ''}
+        ${(produto.capaSoNoCartao ? [] : produto.fotosUrl).map((u, i) => `<button class="mini ${i === 0 && !produto.videoUrl ? 'ativo' : ''}" data-foto-url="${h(u)}" aria-label="Foto ${i + 1}"><img src="${h(u)}" alt=""></button>`).join('')}
         <button class="mini mini-3d" data-foto-url="" aria-label="${produto.sem3d ? 'Ver o desenho' : 'Ver em 3D'}">${icone.cubo}<span>${produto.giroUrl ? '360°' : produto.sem3d ? 'Cor' : '3D'}</span></button>
       </div>` : ''}
     </section>
@@ -291,7 +292,7 @@ function paginaDetalhe(produto) {
   if (produto.fotoFundo) fotoGrande.style.background = produto.fotoFundo;
   fotoGrande.alt = `Foto de ${produto.nome}`;
   const video = document.createElement('video');
-  video.className = 'palco-foto';
+  video.className = 'palco-foto' + (produto.fotoInteira ? ' foto-inteira' : '');
   Object.assign(video, { muted: true, loop: true, playsInline: true, controls: true, hidden: true, preload: 'metadata' });
   video.setAttribute('aria-label', `Vídeo de ${produto.nome}`);
   function verFoto(url) {
