@@ -1,23 +1,69 @@
 {
   "nome": "Chaveiro com nome",
   "resumo": "Para a mochila, a chave de casa ou a lembrancinha da festa.",
-  "descricao": "Chaveiro com o nome em relevo e furo para argola. Escolha a largura do nome e as cores; a altura acompanha a letra escolhida.",
+  "descricao": "Chaveiro com o nome em relevo e furo para argola. Escolha o nome, a letra, o contorno, o relevo e as cores.",
   "categoria": "Acessórios",
   "tipo": "parametrico",
   "modelo": "modelo.scad",
   "ordem": 3,
   "preco": null,
   "partes": [
-    { "id": "base", "rotulo": "Base", "cor": "cor_base" },
-    { "id": "letters", "rotulo": "Letras", "cor": "cor_letras" }
+    {
+      "id": "base",
+      "rotulo": "Base",
+      "cor": "cor_base"
+    },
+    {
+      "id": "letters",
+      "rotulo": "Letras",
+      "cor": "cor_letras"
+    }
   ],
   "parametros": [
-    { "id": "nome", "tipo": "texto", "rotulo": "Nome", "padrao": "Ana", "max": 12 },
-    { "id": "fonte", "tipo": "fonte", "rotulo": "Estilo da letra", "padrao": "Pacifico" },
-    { "id": "largura", "tipo": "numero", "rotulo": "Largura do nome", "min": 30, "max": 90, "passo": 1, "unidade": "mm", "padrao": 55 },
-    { "id": "espessura", "tipo": "numero", "rotulo": "Espessura", "min": 2, "max": 5, "passo": 0.5, "unidade": "mm", "padrao": 3 },
-    { "id": "contorno", "tipo": "numero", "rotulo": "Contorno", "min": 1.6, "max": 4, "passo": 0.2, "unidade": "mm", "padrao": 2.4 },
-    { "id": "cor_base", "tipo": "cor", "rotulo": "Cor da base", "padrao": "amarelo" },
-    { "id": "cor_letras", "tipo": "cor", "rotulo": "Cor das letras", "padrao": "preto" }
+    {
+      "id": "nome",
+      "tipo": "texto",
+      "rotulo": "Nome",
+      "padrao": "Ana",
+      "max": 12
+    },
+    {
+      "id": "fonte",
+      "tipo": "fonte",
+      "rotulo": "Estilo da letra",
+      "padrao": "Pacifico"
+    },
+    {
+      "id": "contorno",
+      "tipo": "numero",
+      "rotulo": "Contorno",
+      "min": 1.6,
+      "max": 4,
+      "passo": 0.2,
+      "unidade": "mm",
+      "padrao": 2.4
+    },
+    {
+      "id": "relevo",
+      "tipo": "numero",
+      "rotulo": "Relevo das letras",
+      "min": 0.8,
+      "max": 2.4,
+      "passo": 0.2,
+      "unidade": "mm",
+      "padrao": 1.2
+    },
+    {
+      "id": "cor_base",
+      "tipo": "cor",
+      "rotulo": "Cor da base",
+      "padrao": "amarelo"
+    },
+    {
+      "id": "cor_letras",
+      "tipo": "cor",
+      "rotulo": "Cor das letras",
+      "padrao": "preto"
+    }
   ]
 }

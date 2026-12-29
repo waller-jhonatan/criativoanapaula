@@ -1,7 +1,7 @@
 {
   "nome": "Topo de lápis com nome",
   "resumo": "O nome em relevo que encaixa no lápis. Ninguém mais perde o seu.",
-  "descricao": "Um enfeite com o nome em relevo que desliza pelo lápis. Escolha a letra, o tamanho e as duas cores: a prévia mostra exatamente o que vai ser impresso.",
+  "descricao": "Um enfeite com o nome em relevo que desliza pelo lápis. Escolha o nome, a letra, o contorno, o relevo e as duas cores: a prévia mostra exatamente o que vai ser impresso.",
   "categoria": "Escolar",
   "tipo": "parametrico",
   "modelo": "modelo.scad",
@@ -9,19 +9,62 @@
   "preco": null,
   "credito": "Modelo base: Rodrigo Castro (CC-BY)",
   "partes": [
-    { "id": "base", "rotulo": "Base", "cor": "cor_base" },
-    { "id": "letters", "rotulo": "Letras", "cor": "cor_letras" }
+    {
+      "id": "base",
+      "rotulo": "Base",
+      "cor": "cor_base"
+    },
+    {
+      "id": "letters",
+      "rotulo": "Letras",
+      "cor": "cor_letras"
+    }
   ],
   "parametros": [
-    { "id": "nome", "tipo": "texto", "rotulo": "Nome", "padrao": "Ana", "max": 12 },
-    { "id": "fonte", "tipo": "fonte", "rotulo": "Estilo da letra", "padrao": "Comic Neue:style=Bold" },
-    { "id": "altura_letra", "tipo": "numero", "rotulo": "Altura das letras", "min": 12, "max": 20, "passo": 1, "unidade": "mm", "padrao": 12 },
-    { "id": "profundidade", "tipo": "numero", "rotulo": "Espessura da base", "min": 12, "max": 18, "passo": 1, "unidade": "mm", "padrao": 12 },
-    { "id": "contorno", "tipo": "numero", "rotulo": "Contorno", "min": 1.8, "max": 3.6, "passo": 0.1, "unidade": "mm", "padrao": 2.3 },
-    { "id": "relevo", "tipo": "numero", "rotulo": "Relevo das letras", "min": 0.8, "max": 2.4, "passo": 0.2, "unidade": "mm", "padrao": 1.4 },
-    { "id": "diametro_lapis", "tipo": "opcao", "rotulo": "Tipo de lápis", "padrao": 7.8, "ajuda": "O lápis jumbo pede letras de pelo menos 16 mm; a peça ajusta sozinha.",
-      "opcoes": [ { "valor": 7.8, "rotulo": "Padrão" }, { "valor": 10.5, "rotulo": "Jumbo" } ] },
-    { "id": "cor_base", "tipo": "cor", "rotulo": "Cor da base", "padrao": "roxo" },
-    { "id": "cor_letras", "tipo": "cor", "rotulo": "Cor das letras", "padrao": "branco" }
+    {
+      "id": "nome",
+      "tipo": "texto",
+      "rotulo": "Nome",
+      "padrao": "Ana",
+      "max": 12
+    },
+    {
+      "id": "fonte",
+      "tipo": "fonte",
+      "rotulo": "Estilo da letra",
+      "padrao": "Comic Neue:style=Bold"
+    },
+    {
+      "id": "contorno",
+      "tipo": "numero",
+      "rotulo": "Contorno",
+      "min": 1.8,
+      "max": 3.6,
+      "passo": 0.1,
+      "unidade": "mm",
+      "padrao": 2.3
+    },
+    {
+      "id": "relevo",
+      "tipo": "numero",
+      "rotulo": "Relevo das letras",
+      "min": 0.8,
+      "max": 2.4,
+      "passo": 0.2,
+      "unidade": "mm",
+      "padrao": 1.4
+    },
+    {
+      "id": "cor_base",
+      "tipo": "cor",
+      "rotulo": "Cor da base",
+      "padrao": "roxo"
+    },
+    {
+      "id": "cor_letras",
+      "tipo": "cor",
+      "rotulo": "Cor das letras",
+      "padrao": "branco"
+    }
   ]
 }
