@@ -1,7 +1,7 @@
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/instrument-sans';
 import './style.css';
-import { config, produtos, porId, valoresPadrao, construir, filamento } from './catalogo.js';
+import { config, produtos, porId, valoresPadrao, construir, filamento, ilustrar } from './catalogo.js';
 import { Viewer } from './viewer.js';
 import { paginaProduto } from './produto.js';
 import { urlWhatsApp } from './pedido.js';
@@ -105,7 +105,7 @@ function carregarFotos(raiz = app) {
 function cartao(p) {
   return `
   <article class="cartao" data-tipo="${p.personalizavel ? 'sob-medida' : 'pronto'}" data-busca="${h((p.nome + ' ' + (p.categoria || '') + ' ' + (p.resumo || '')).toLowerCase())}">
-    <div class="cartao-foto ${p.fotosUrl.length ? 'tem-foto' : ''}" data-foto="${h(p.id)}">${p.fotosUrl.length ? `<img class="foto-real" src="${h(p.fotosUrl[0])}" alt="Foto de ${h(p.nome)}" loading="lazy">` : ''}${botaoFav(p)}${p.personalizavel ? `<span class="selo">${icone.pincel} Personalizável</span>` : ''}</div>
+    <div class="cartao-foto ${p.fotosUrl.length ? 'tem-foto' : ''}" ${p.sem3d ? '' : `data-foto="${h(p.id)}"`}>${p.sem3d && !p.fotosUrl.length ? ilustrar(p) : ''}${p.fotosUrl.length ? `<img class="foto-real" src="${h(p.fotosUrl[0])}" alt="Foto de ${h(p.nome)}" loading="lazy">` : ''}${botaoFav(p)}${p.personalizavel ? `<span class="selo">${icone.pincel} Personalizável</span>` : ''}</div>
     <h3><a href="#/p/${h(p.id)}">${h(p.nome)}</a></h3>
     <p class="preco">${precoTexto(p)}</p>
   </article>`;
@@ -123,8 +123,8 @@ function ligarBusca() {
 
 /* ---------- início ---------- */
 function paginaInicial() {
-  const vitrine = produtos.find((p) => p.personalizavel) || produtos[0];
-  const pronto = produtos.find((p) => !p.personalizavel);
+  const vitrine = produtos.find((p) => p.personalizavel && !p.sem3d) || produtos.find((p) => !p.sem3d);
+  const pronto = produtos.find((p) => !p.personalizavel && !p.sem3d);
   app.innerHTML = `
   ${cabecalho()}
   <main class="inicio">
@@ -247,7 +247,7 @@ function paginaDetalhe(produto) {
       ${produto.fotosUrl.length ? `
       <div class="galeria" role="group" aria-label="Fotos e modelo 3D">
         ${produto.fotosUrl.map((u, i) => `<button class="mini ${i === 0 ? 'ativo' : ''}" data-foto-url="${h(u)}" aria-label="Foto ${i + 1}"><img src="${h(u)}" alt=""></button>`).join('')}
-        <button class="mini mini-3d" data-foto-url="" aria-label="Ver em 3D">${icone.cubo}<span>3D</span></button>
+        <button class="mini mini-3d" data-foto-url="" aria-label="${produto.sem3d ? 'Ver o desenho' : 'Ver em 3D'}">${icone.cubo}<span>${produto.sem3d ? 'Cor' : '3D'}</span></button>
       </div>` : ''}
     </section>
     <section class="detalhe-texto">
@@ -300,6 +300,12 @@ function paginaDetalhe(produto) {
       const b = e.target.closest('.mini');
       if (b) verFoto(b.dataset.fotoUrl);
     });
+  }
+  if (produto.sem3d) {
+    palco.classList.add('palco-ilustra');
+    palco.innerHTML = ilustrar(produto, valores);
+    if (produto.tamanho) { const el = app.querySelector('#tamanho'); el.hidden = false; el.textContent = produto.tamanho; }
+    return () => {};
   }
   construir(produto, valores).then((partes) => {
     if (!vivo) return;

@@ -1,0 +1,45 @@
+{
+  "nome": "Chaveiro suporte de celular",
+  "resumo": "Chaveiro que abre e vira apoio para o celular. Pode levar sua logo ou um texto.",
+  "descricao": "Um chaveiro compacto que abre e vira apoio para o celular, em pé ou deitado. Serve em aparelhos com capa de 11,5 a 13 mm de espessura. Escolha a cor e, se quiser, grave um texto ou a sua logo na plaquinha: ótimo para brinde de empresa.",
+  "categoria": "Acessórios",
+  "tipo": "original",
+  "ordem": 5,
+  "preco": null,
+  "tamanho": "Para celular com capa de 11,5 a 13 mm",
+  "credito": "Design: mgm86 (MakerWorld).",
+  "ilustracao": {
+    "arquivo": "ilustracao.svg",
+    "cores": { "c1": "cor", "c2": "cor_texto" },
+    "texto": { "param": "texto", "fonte": "fonte", "max": 20, "largura": 84, "y": 160, "vazio": { "logo": "LOGO" } }
+  },
+  "original": {
+    "arquivo": "Chaveiro para celular.3mf",
+    "titulo": "smartphone stand",
+    "cores": [
+      { "param": "cor", "filamento": 1 },
+      { "param": "cor_texto", "filamento": 2, "quando": { "gravacao": ["texto", "logo"] } }
+    ],
+    "textos": [{
+      "param": "texto", "fonte": "fonte", "quando": { "gravacao": ["texto"] },
+      "arquivo": "3D/Objects/object_30.model", "objeto": 5,
+      "largura": 96, "altura": 80, "espessura": 1, "linhas": 3,
+      "renomear": [["AE e MARKETING - preto", "Texto"], ["AE Marketing", "Plaquinha"]],
+      "remover": [6]
+    }]
+  },
+  "parametros": [
+    { "id": "cor", "tipo": "cor", "rotulo": "Cor do chaveiro", "padrao": "branco" },
+    { "id": "gravacao", "tipo": "opcao", "rotulo": "Gravação na plaquinha", "padrao": "sem",
+      "opcoes": [
+        { "valor": "sem", "rotulo": "Sem gravação" },
+        { "valor": "texto", "rotulo": "Texto" },
+        { "valor": "logo", "rotulo": "Logo" }
+      ],
+      "ajuda": "Para logo, envie a imagem na conversa do WhatsApp depois de fazer o pedido." },
+    { "id": "texto", "tipo": "texto", "rotulo": "Texto", "padrao": "", "max": 24, "quando": { "gravacao": ["texto"] },
+      "ajuda": "Cada palavra fica em uma linha (até 3 linhas)." },
+    { "id": "fonte", "tipo": "fonte", "rotulo": "Estilo da letra", "padrao": "Titan One", "quando": { "gravacao": ["texto"] } },
+    { "id": "cor_texto", "tipo": "cor", "rotulo": "Cor da gravação", "padrao": "preto", "quando": { "gravacao": ["texto", "logo"] } }
+  ]
+}

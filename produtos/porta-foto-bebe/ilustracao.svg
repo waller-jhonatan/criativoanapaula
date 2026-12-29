@@ -1,0 +1,11 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" stroke="var(--traco)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="none" d="M38 52 C34 84 44 96 40 120 M164 44 C170 76 158 90 162 116"/>
+  <ellipse cx="38" cy="34" rx="15" ry="18" fill="var(--c2)"/>
+  <ellipse cx="164" cy="26" rx="15" ry="18" fill="var(--c2)"/>
+  <rect x="46" y="34" width="108" height="140" rx="12" fill="var(--c1)"/>
+  <rect x="60" y="48" width="80" height="84" rx="6" fill="var(--tela-il)"/>
+  <circle cx="88" cy="80" r="9" fill="var(--sup-il)" stroke="none"/>
+  <path d="M60 124 l24 -26 l18 18 l12 -10 l26 24 v2 h-80z" fill="var(--sup-il)" stroke="none"/>
+  <path fill="var(--c2)" d="M24 176 c-8 0 -12 -6 -10 -12 c-4 -8 4 -16 12 -12 c4 -8 18 -8 20 2 c10 0 12 14 2 18 c-2 4 -8 6 -12 4z"/>
+  <text x="100" y="{{y}}" text-anchor="middle" font-size="{{tam}}" fill="var(--c2)" stroke="var(--traco)" stroke-width="0.6" style="font-family:var(--fonte);font-weight:var(--peso)">{{texto}}</text>
+</svg>

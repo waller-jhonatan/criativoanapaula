@@ -1,0 +1,21 @@
+{
+  "nome": "Rena de Natal",
+  "resumo": "Rena decorativa de linhas simples para a casa no Natal.",
+  "descricao": "Rena decorativa com 13,5 cm de altura, de desenho limpo e moderno. Fica bem em aparador, mesa de centro ou junto da árvore. Você só escolhe a cor.",
+  "categoria": "Natal",
+  "tipo": "original",
+  "ordem": 8,
+  "preco": null,
+  "tamanho": "13,5 cm de altura",
+  "credito": "Design: SabreDesign (MakerWorld).",
+  "fotos": ["render.png"],
+  "ilustracao": { "arquivo": "ilustracao.svg", "cores": { "c1": "cor" } },
+  "original": {
+    "arquivo": "Rena natal.3mf",
+    "titulo": "Christmas Reindeer",
+    "cores": [{ "param": "cor", "filamento": 1 }]
+  },
+  "parametros": [
+    { "id": "cor", "tipo": "cor", "rotulo": "Cor", "padrao": "branco" }
+  ]
+}

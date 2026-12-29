@@ -1,0 +1,36 @@
+{
+  "nome": "Porta-retrato infantil com nome",
+  "resumo": "Porta-retrato para foto 10 × 15 com o nome da criança e enfeites.",
+  "descricao": "Porta-retrato para o quarto do bebê ou da criança, com enfeites em relevo e o nome em destaque. Serve para foto 10 × 15 cm. Escolha o nome, a letra e as cores: um presente para nascimento, batizado ou aniversário.",
+  "categoria": "Infantil",
+  "tipo": "original",
+  "ordem": 6,
+  "preco": null,
+  "tamanho": "Para foto 10 × 15 cm",
+  "credito": "Design: DyNimpresion3D (MakerWorld).",
+  "ilustracao": {
+    "arquivo": "ilustracao.svg",
+    "cores": { "c1": "cor", "c2": "cor_enfeites" },
+    "texto": { "param": "nome", "fonte": "fonte", "max": 20, "largura": 96, "y": 160 }
+  },
+  "original": {
+    "arquivo": "porta foto bebe.3mf",
+    "titulo": "Kids Photo Frame",
+    "cores": [
+      { "param": "cor", "filamento": 1 },
+      { "param": "cor_enfeites", "filamento": 4 }
+    ],
+    "textos": [{
+      "param": "nome", "fonte": "fonte",
+      "arquivo": "3D/Objects/object_95.model", "objeto": 8,
+      "largura": 91, "altura": 21, "espessura": 3, "espelhar": true, "unir": true, "linhas": 1,
+      "renomear": [["Jose_Henrique_Bold_espelhado.stl", "Nome - {texto}"]]
+    }]
+  },
+  "parametros": [
+    { "id": "nome", "tipo": "texto", "rotulo": "Nome", "padrao": "Ana", "max": 14 },
+    { "id": "fonte", "tipo": "fonte", "rotulo": "Estilo da letra", "padrao": "Lilita One" },
+    { "id": "cor", "tipo": "cor", "rotulo": "Cor da moldura", "padrao": "branco" },
+    { "id": "cor_enfeites", "tipo": "cor", "rotulo": "Cor do nome e dos enfeites", "padrao": "vermelho" }
+  ]
+}

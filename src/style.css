@@ -342,3 +342,13 @@ input[type='range']::-moz-range-thumb { width: 20px; height: 20px; border: 4px s
 :root[data-tema='claro'] .tema .sol { display: block; }
 html { transition: background-color 0.2s; }
 .topo-acoes { display: flex; gap: 8px; }
+
+/* ---------- produtos sem prévia 3D: desenho com as cores escolhidas ---------- */
+.ilustra { --traco: rgba(20, 14, 40, 0.42); --tela-il: #efeaff; --sup-il: #c9bdf0; --furo-il: rgba(20, 14, 40, 0.5); position: absolute; inset: 0; display: grid; place-items: center; }
+:root:not([data-tema='claro']) .ilustra { --traco: rgba(255, 255, 255, 0.34); }
+.ilustra svg { width: min(78%, 440px); height: auto; max-height: 92%; filter: drop-shadow(0 14px 22px rgba(10, 6, 30, 0.28)); }
+.ilustra svg * { transition: fill 0.2s, stroke 0.2s; }
+.palco-ilustra { cursor: default; }
+.cartao-foto :root:not([data-tema='claro']) .ilustra { --traco: rgba(255, 255, 255, 0.34); }
+.ilustra svg { width: 74%; }
+label.btn { cursor: pointer; }

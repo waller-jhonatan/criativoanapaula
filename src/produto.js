@@ -1,5 +1,6 @@
 // Página do produto: prévia 3D + painel de personalização + pedido.
-import { config, valoresPadrao, normalizar, construir, limparTexto, textoValor, filamento } from './catalogo.js';
+import { config, valoresPadrao, normalizar, construir, limparTexto, textoValor, filamento, ativo, ilustrar } from './catalogo.js';
+import { aplicarNoOriginal } from './original.js';
 import { Viewer } from './viewer.js';
 import { criar3MF } from './export3mf.js';
 import { novoCodigo, linkDoPedido, mensagem, urlWhatsApp, nomeArquivo, baixar, criarSTL } from './pedido.js';
@@ -71,7 +72,7 @@ export function paginaProduto(app, produto, consulta) {
   </header>
   <main class="produto">
     <section class="produto-palco">
-      <div class="palco palco-g" id="palco"><div class="carregando"><i></i><span>Gerando o modelo 3D…</span></div></div>
+      <div class="palco palco-g" id="palco">${produto.sem3d ? '' : '<div class="carregando"><i></i><span>Gerando o modelo 3D…</span></div>'}</div>
       <div class="palco-info">
         <span class="pilula" id="tamanho" hidden></span>
         <span class="pilula pilula-clara" id="estado" hidden>Atualizando…</span>
@@ -83,12 +84,20 @@ export function paginaProduto(app, produto, consulta) {
       <div class="producao">
         <span class="sobre">Pedido recebido</span>
         <strong>${h(pedido)} · ${qtdLink} ${qtdLink > 1 ? 'unidades' : 'unidade'}</strong>
+        ${produto.sem3d ? `
+        <p>Abra aqui o seu arquivo original <b>${h(produto.original.arquivo)}</b>. Ele volta igual, com as mesmas placas e configurações de impressão, mudando só o que o cliente pediu.</p>
+        <ul class="impressao" id="mudancas"></ul>
+        <div class="producao-acoes">
+          <label class="btn btn-escuro btn-p" for="original">Abrir o arquivo original (.3mf)</label>
+          <input id="original" type="file" accept=".3mf,.zip" hidden>
+        </div>
+        <p class="fraco" id="original-estado" hidden></p>` : `
         <p>Este link recria o modelo exatamente como o cliente escolheu.</p>
         <ul class="impressao" id="impressao" hidden></ul>
         <div class="producao-acoes">
           <button class="btn btn-escuro btn-p" id="baixar-3mf">Baixar .3mf (duas cores)</button>
           <button class="btn btn-fantasma btn-p" id="baixar-stl">Baixar .stl${produto.partes.length > 1 ? ' (cores em corpos separados)' : ''}</button>
-        </div>
+        </div>`}
       </div>` : ''}
       <span class="sobre">${h(produto.categoria || '')} · ${produto.personalizavel ? 'Personalizável' : 'Produto pronto'}</span>
       <h1>${h(produto.nome)}</h1>
@@ -171,7 +180,36 @@ export function paginaProduto(app, produto, consulta) {
     el.innerHTML = linhas.map((l) => `<li>${h(l)}</li>`).join('');
   }
 
+  // campos que dependem de outra escolha (ex.: o texto só aparece se a gravação for "Texto")
+  function condicionais() {
+    for (const p of produto.parametros) {
+      const campo = app.querySelector(`.campo[data-id="${p.id}"]`);
+      if (campo) campo.hidden = !ativo(p, valores);
+    }
+    app.querySelectorAll('#controles fieldset').forEach((f) => { f.hidden = ![...f.querySelectorAll('.campo')].some((c) => !c.hidden); });
+  }
+
+  // o que será alterado no arquivo original (só no link do pedido)
+  function mudancas() {
+    const el = $('#mudancas');
+    if (!el) return;
+    const o = produto.original, l = [];
+    for (const c of o.cores || []) if (ativo(c, valores)) l.push(`Filamento ${c.filamento} → ${filamento(valores[c.param]).nome}`);
+    for (const t of o.textos || []) if (ativo(t, valores) && String(valores[t.param]).trim()) l.push(`Peça de texto → "${String(valores[t.param]).trim()}"`);
+    const logo = produto.parametros.some((p) => p.tipo === 'opcao' && valores[p.id] === 'logo');
+    if (logo) l.push('Logo: o cliente envia a imagem pelo WhatsApp; a plaquinha do arquivo fica como está para você trocar.');
+    l.push('Todo o resto do arquivo fica igual.');
+    el.innerHTML = l.map((x) => `<li>${h(x)}</li>`).join('');
+  }
+
   async function gerar() {
+    if (produto.sem3d) {
+      palco.classList.add('palco-ilustra');
+      palco.innerHTML = ilustrar(produto, valores);
+      if (produto.tamanho) { const el = $('#tamanho'); el.hidden = false; el.textContent = produto.tamanho; }
+      mudancas();
+      return;
+    }
     const n = ++corrida;
     $('#estado').hidden = !viewer;
     try {
@@ -200,6 +238,15 @@ export function paginaProduto(app, produto, consulta) {
     const saida = campo.querySelector('output');
     if (saida) saida.textContent = textoValor(p, v);
     campo.querySelectorAll('[role=radio]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.valor === String(v))));
+    condicionais();
+    if (produto.sem3d) {
+      if (p.tipo === 'texto') {
+        campo.querySelector('.contador').textContent = `${String(v).length}/${p.max}`;
+        app.querySelectorAll('.fonte-amostra').forEach((a) => (a.textContent = v.trim() || 'Abc'));
+      }
+      gerar();
+      return;
+    }
     if (p.tipo === 'cor') {
       produto.partes.forEach((parte, i) => {
         if (parte.cor === id) { viewer?.colorir(i, filamento(v).hex); if (partesAtuais) partesAtuais[i].cor = filamento(v).hex; }
@@ -235,14 +282,14 @@ export function paginaProduto(app, produto, consulta) {
 
   /* ---------- pedido ---------- */
   const folha = $('#folha');
-  const textoObrigatorio = () => produto.parametros.find((p) => p.tipo === 'texto' && !String(valores[p.id]).trim());
+  const textoObrigatorio = () => produto.parametros.find((p) => p.tipo === 'texto' && ativo(p, valores) && !String(valores[p.id]).trim());
   let arquivo = null;
 
   $('#pedir').addEventListener('click', () => {
     const vazio = textoObrigatorio();
     if (vazio) { const el = $(`#c-${vazio.id}`); el.focus(); el.classList.add('tremer'); setTimeout(() => el.classList.remove('tremer'), 500); return; }
     $('#resumo').innerHTML = `<li><span>Produto</span><b>${h(produto.nome)}</b></li>` +
-      produto.parametros.map((p) => `<li><span>${h(p.rotulo)}</span><b>${p.tipo === 'cor' ? `<i class="bolinha" style="--cor:${filamento(valores[p.id]).hex}"></i>` : ''}${h(textoValor(p, valores[p.id]))}</b></li>`).join('') +
+      produto.parametros.filter((p) => ativo(p, valores)).map((p) => `<li><span>${h(p.rotulo)}</span><b>${p.tipo === 'cor' ? `<i class="bolinha" style="--cor:${filamento(valores[p.id]).hex}"></i>` : ''}${h(textoValor(p, valores[p.id]))}</b></li>`).join('') +
       (tamanhoTexto ? `<li><span>Tamanho final</span><b>${tamanhoTexto}</b></li>` : '');
     $('#passo-1').hidden = false;
     $('#passo-2').hidden = true;
@@ -272,7 +319,7 @@ export function paginaProduto(app, produto, consulta) {
     // Arquivo 3D para anexar na conversa (celulares com compartilhamento de arquivos)
     arquivo = null;
     $('#anexar').hidden = true;
-    if (config.anexarArquivo && produto.tipo !== 'fixo' && partesAtuais && navigator.canShare) {
+    if (config.anexarArquivo && produto.tipo === 'parametrico' && partesAtuais && navigator.canShare) {
       const bytes = criar3MF(partesAtuais, `${produto.nome} · ${codigo}`);
       const f = new File([bytes], nomeArquivo(produto, valores, codigo, '3mf'), { type: TIPO_3MF });
       if (navigator.canShare({ files: [f] })) { arquivo = f; $('#anexar').hidden = false; }
@@ -294,6 +341,25 @@ export function paginaProduto(app, produto, consulta) {
     baixar(criarSTL(partesAtuais), nomeArquivo(produto, valores, pedido, 'stl'), 'model/stl');
   });
 
+  // produto original: a loja abre o arquivo dela e recebe de volta só com as trocas do pedido
+  $('#original')?.addEventListener('change', async (e) => {
+    const arq = e.target.files[0];
+    e.target.value = '';
+    if (!arq) return;
+    const estado = $('#original-estado');
+    estado.hidden = false;
+    estado.textContent = 'Aplicando o pedido no arquivo…';
+    try {
+      const { bytes, feito } = await aplicarNoOriginal(await arq.arrayBuffer(), produto, valores);
+      baixar(bytes, nomeArquivo(produto, valores, pedido, '3mf'), TIPO_3MF);
+      estado.textContent = `Pronto: ${feito.join(' · ') || 'nada a alterar'}. O arquivo foi baixado.`;
+    } catch (err) {
+      console.error(err);
+      estado.textContent = err.message || 'Não deu para alterar este arquivo.';
+    }
+  });
+
+  condicionais();
   gerar();
   return () => { vivo = false; clearTimeout(temporizador); viewer?.destruir(); if (folha.open) folha.close(); };
 }

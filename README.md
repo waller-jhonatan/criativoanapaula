@@ -157,3 +157,25 @@ Qualquer página de produto com `&pedido=TESTE` no endereço mostra os botões d
 - Os quatro modelos de exemplo em `produtos/` são próprios do projeto.
 - [OpenSCAD WASM](https://github.com/openscad/openscad-wasm) (GPL-2.0-or-later), usado sem modificações.
 - Fontes em `public/fonts/`: Comic Neue, Lilita One, Pacifico, Titan One, Lobster (SIL OFL) e Chewy (Apache 2.0).
+## Produtos com arquivo original (`"tipo": "original"`)
+
+Para peças que já existem como projeto do Bambu Studio (`.3mf`) e devem ser impressas exatamente como
+estão. O arquivo **não entra no site nem no repositório**: fica com a loja (pasta `originais/`, ignorada
+pelo Git). No site o produto aparece com um desenho (`ilustracao.svg`) que muda de cor conforme a escolha.
+
+Quando a loja abre o link do pedido, clica em **Abrir o arquivo original (.3mf)**, escolhe o arquivo e
+recebe de volta o mesmo projeto com apenas:
+
+- a cor do filamento indicado em `original.cores` (`filament_colour` do projeto);
+- a peça de texto indicada em `original.textos`, gerada com o nome e a letra escolhidos, no mesmo
+  lugar, tamanho e placa da peça que ela substitui (com `"unir": true` o nome sai numa peça só).
+
+Placas, posições, suportes e configurações de impressão não são tocados. As miniaturas das placas
+dentro do arquivo continuam com as cores antigas até o projeto ser fatiado de novo.
+
+Campos com `"quando": { "outro_campo": ["valor"] }` só aparecem (e só valem) se a outra escolha tiver
+um dos valores listados.
+
+> Estes modelos são de outros designers (o crédito aparece na página do produto). Vender as peças
+> depende da licença de cada um; por isso os arquivos ficam fora do site.
+

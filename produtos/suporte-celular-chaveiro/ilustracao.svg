@@ -1,0 +1,8 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" stroke="var(--traco)" stroke-width="2" stroke-linejoin="round">
+  <rect x="96" y="18" width="62" height="112" rx="10" fill="var(--sup-il)" transform="rotate(14 127 74)"/>
+  <rect x="103" y="28" width="48" height="90" rx="4" fill="var(--tela-il)" stroke="none" transform="rotate(14 127 74)"/>
+  <path fill="var(--c1)" d="M30 128 h116 a16 16 0 0 1 16 16 v20 a16 16 0 0 1 -16 16 h-116 a16 16 0 0 1 -16 -16 v-20 a16 16 0 0 1 16 -16z"/>
+  <circle cx="34" cy="154" r="8" fill="var(--furo-il)"/>
+  <rect x="56" y="138" width="92" height="32" rx="6" fill="var(--c1)" stroke-dasharray="4 3"/>
+  <text x="102" y="{{y}}" text-anchor="middle" font-size="{{tam}}" fill="var(--c2)" stroke="none" style="font-family:var(--fonte);font-weight:var(--peso)">{{texto}}</text>
+</svg>

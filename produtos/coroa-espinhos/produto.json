@@ -1,0 +1,20 @@
+{
+  "nome": "Coroa de espinhos",
+  "resumo": "Coroa de espinhos decorativa, para presentear ou compor um cantinho de oração.",
+  "descricao": "Coroa de espinhos decorativa impressa em 3D. Uma lembrança para a Páscoa, para presentear ou para compor um cantinho de oração. Você só escolhe a cor.",
+  "categoria": "Religioso",
+  "tipo": "original",
+  "ordem": 7,
+  "preco": null,
+  "credito": "Design: Encanto3D (MakerWorld).",
+  "fotos": ["render.png"],
+  "ilustracao": { "arquivo": "ilustracao.svg", "cores": { "c1": "cor" } },
+  "original": {
+    "arquivo": "coroa jesus.3mf",
+    "titulo": "Ele Vive",
+    "cores": [{ "param": "cor", "filamento": 1 }]
+  },
+  "parametros": [
+    { "id": "cor", "tipo": "cor", "rotulo": "Cor", "padrao": "preto" }
+  ]
+}

@@ -5,6 +5,7 @@ import { gerarSTL, lerSTL } from './engine.js';
 
 const fichas = import.meta.glob('../produtos/*/produto.json', { eager: true, import: 'default' });
 const modelos = import.meta.glob('../produtos/*/*.scad', { query: '?raw', import: 'default' });
+const desenhos = import.meta.glob('../produtos/*/*.svg', { eager: true, query: '?raw', import: 'default' });
 const arquivos = import.meta.glob('../produtos/*/*.{stl,png,jpg,jpeg,webp}', { eager: true, query: '?url', import: 'default' });
 
 export { config };
@@ -22,6 +23,8 @@ export const produtos = Object.entries(fichas)
       parametros,
       partes: ficha.partes || [{ id: null, rotulo: 'Peça', cor: primeiraCor?.id }],
       personalizavel: parametros.some((p) => p.tipo !== 'cor'),
+      // produto "original": o arquivo 3D fica com a loja; o site mostra um desenho no lugar da prévia 3D
+      sem3d: ficha.tipo === 'original',
       // fotos reais do produto (arquivos na própria pasta); a primeira vira a capa
       fotosUrl: (ficha.fotos || (ficha.capa ? [ficha.capa] : [])).map((f) => arquivos[`${pasta}/${f}`]).filter(Boolean),
     };
@@ -33,6 +36,31 @@ export const porId = (id) => produtos.find((p) => p.id === id);
 
 export const filamento = (id) => config.filamentos.find((f) => f.id === id) || config.filamentos[0];
 export const fonte = (id) => config.fontes.find((f) => f.id === id) || config.fontes[0];
+
+/** Um campo (ou regra) com "quando" só vale se a outra escolha tiver um dos valores listados. */
+export function ativo(regra, valores) {
+  return Object.entries(regra.quando || {}).every(([id, lista]) => lista.map(String).includes(String(valores[id])));
+}
+
+const escapar = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/** Desenho do produto com as cores e o texto escolhidos (para produtos sem prévia 3D). */
+export function ilustrar(produto, valores = valoresPadrao(produto)) {
+  const il = produto.ilustracao;
+  let svg = (il && desenhos[`${produto.pasta}/${il.arquivo}`]) || '';
+  const estilo = Object.entries(il?.cores || {}).map(([v, id]) => `--${v}:${filamento(valores[id]).hex}`);
+  if (il?.texto) {
+    const t = il.texto;
+    const p = produto.parametros.find((x) => x.id === t.param);
+    let texto = p && ativo(p, valores) ? String(valores[t.param]).trim() : '';
+    if (!texto) for (const [id, v] of Object.entries(t.vazio || {})) if (Object.values(valores).includes(id)) texto = v;
+    const f = fonte(valores[t.fonte]);
+    estilo.push(`--fonte:'${f.css}'`, `--peso:${f.peso || 400}`);
+    const tam = Math.min(t.max, (t.largura * 1.75) / Math.max(texto.length, 1));
+    svg = svg.replace('{{texto}}', escapar(texto)).replace('{{tam}}', tam.toFixed(1)).replace('{{y}}', (t.y + tam * 0.34).toFixed(1));
+  }
+  return `<div class="ilustra" style="${estilo.join(';')}">${svg}</div>`;
+}
 
 export function valoresPadrao(produto) {
   return Object.fromEntries(produto.parametros.map((p) => [p.id, p.padrao]));
@@ -88,6 +116,7 @@ export async function construir(produto, valores, { inteiro = false } = {}) {
   const partes = inteiro ? [{ id: null, rotulo: 'Peça', cor: produto.partes[0].cor }] : produto.partes;
   const cor = (parte) => filamento(valores[parte.cor]).hex;
 
+  if (produto.sem3d) throw new Error('Este produto não tem prévia 3D.');
   if (produto.tipo === 'fixo') {
     const url = arquivos[`${produto.pasta}/${produto.arquivo}`];
     if (!cacheFixos.has(url)) cacheFixos.set(url, fetch(url).then((r) => r.arrayBuffer()));

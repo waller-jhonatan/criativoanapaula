@@ -1,5 +1,5 @@
 // Monta o pedido: código, link que recria o modelo e a mensagem do WhatsApp.
-import { config, textoValor } from './catalogo.js';
+import { config, textoValor, ativo } from './catalogo.js';
 
 export function novoCodigo() {
   const letras = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -25,14 +25,14 @@ export function mensagem({ produto, valores, codigo, quantidade, cliente, obs, t
   if (produto.parametros.length) {
     l.push('');
     l.push(produto.personalizavel ? '*Personalização*' : '*Opções*');
-    for (const p of produto.parametros) l.push(`• ${p.rotulo}: ${textoValor(p, valores[p.id])}`);
+    for (const p of produto.parametros) if (ativo(p, valores)) l.push(`• ${p.rotulo}: ${textoValor(p, valores[p.id]) || '—'}`);
   }
   if (tamanho) l.push(`• Tamanho final: ${tamanho}`);
   l.push('');
   if (cliente) l.push(`Cliente: ${cliente}`);
   if (obs) l.push(`Obs.: ${obs}`);
   l.push('');
-  l.push(produto.tipo === 'fixo' ? 'Ver o pedido:' : 'Arquivo 3D deste pedido (abre o modelo pronto para baixar):');
+  l.push(produto.tipo === 'parametrico' ? 'Arquivo 3D deste pedido (abre o modelo pronto para baixar):' : 'Ver o pedido:');
   l.push(link);
   return l.join('\n');
 }
