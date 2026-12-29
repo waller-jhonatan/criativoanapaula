@@ -39,9 +39,9 @@
       "rotulo": "Contorno",
       "min": 1.8,
       "max": 3.6,
-      "passo": 0.1,
+      "passo": 0.2,
       "unidade": "mm",
-      "padrao": 2.3
+      "padrao": 2.2
     },
     {
       "id": "relevo",
@@ -49,9 +49,9 @@
       "rotulo": "Relevo das letras",
       "min": 0.8,
       "max": 2.4,
-      "passo": 0.2,
+      "passo": 0.4,
       "unidade": "mm",
-      "padrao": 1.4
+      "padrao": 1.6
     },
     {
       "id": "cor_base",

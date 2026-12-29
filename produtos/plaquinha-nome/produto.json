@@ -1,7 +1,7 @@
 {
   "nome": "Plaquinha com nome",
   "resumo": "Para porta, mesa, gaveta ou mochila, com o nome em relevo.",
-  "descricao": "Uma plaquinha de 9 × 3,5 cm com o nome em relevo. Escolha o nome, a letra, o relevo e as cores; o texto se ajusta sozinho para caber.",
+  "descricao": "Uma plaquinha de 3,5 cm de altura com o nome em relevo. Escolha o nome, a letra, o relevo e as cores; nomes longos deixam a placa mais larga para as letras não ficarem pequenas.",
   "categoria": "Decoração",
   "tipo": "parametrico",
   "modelo": "modelo.scad",
@@ -39,7 +39,7 @@
       "rotulo": "Relevo das letras",
       "min": 0.8,
       "max": 2.4,
-      "passo": 0.2,
+      "passo": 0.4,
       "unidade": "mm",
       "padrao": 1.2
     },

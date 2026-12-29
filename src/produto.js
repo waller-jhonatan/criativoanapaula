@@ -80,6 +80,7 @@ export function paginaProduto(app, produto, consulta) {
         <span class="sobre">Pedido recebido</span>
         <strong>${h(pedido)} · ${qtdLink} ${qtdLink > 1 ? 'unidades' : 'unidade'}</strong>
         <p>Este link recria o modelo exatamente como o cliente escolheu.</p>
+        <ul class="impressao" id="impressao" hidden></ul>
         <div class="producao-acoes">
           <button class="btn btn-escuro btn-p" id="baixar-3mf">Baixar .3mf (cores separadas)</button>
           <button class="btn btn-fantasma btn-p" id="baixar-stl">Baixar .stl</button>
@@ -148,6 +149,23 @@ export function paginaProduto(app, produto, consulta) {
     el.innerHTML = `<b>${tamanhoTexto}</b> ${h(produto.medidas || 'largura × altura × espessura')}`;
   }
 
+  // Só no link do pedido: dados para fatiar (Bambu Lab A1, bico 0,4 mm)
+  function dadosDeImpressao(partes) {
+    const el = $('#impressao');
+    if (!el) return;
+    const linhas = ['Bambu Lab A1 · bico 0,4 mm · camada 0,16 ou 0,20 mm · sem suporte'];
+    if (partes.length > 1) {
+      let z = Infinity;
+      const v = partes[1].posicoes;
+      for (let i = 2; i < v.length; i += 3) if (v[i] < z) z = v[i];
+      const camada = (h) => Math.round(z / h) + 1;
+      linhas.push(`Troca de cor em Z = ${mm(z)} mm (camada ${camada(0.2)} em 0,20 · camada ${camada(0.16)} em 0,16)`);
+      linhas.push(`${partes[0].rotulo}: ${filamento(valores[produto.partes[0].cor]).nome} · ${partes[1].rotulo}: ${filamento(valores[produto.partes[1].cor]).nome}`);
+    }
+    el.hidden = false;
+    el.innerHTML = linhas.map((l) => `<li>${h(l)}</li>`).join('');
+  }
+
   async function gerar() {
     const n = ++corrida;
     $('#estado').hidden = !viewer;
@@ -157,6 +175,7 @@ export function paginaProduto(app, produto, consulta) {
       if (!viewer) { palco.innerHTML = ''; viewer = new Viewer(palco); }
       partesAtuais = partes;
       mostrarTamanho(viewer.mostrar(partes));
+      dadosDeImpressao(partes);
       $('#erro').hidden = true;
     } catch (err) {
       if (!vivo || n !== corrida) return;
@@ -180,6 +199,7 @@ export function paginaProduto(app, produto, consulta) {
       produto.partes.forEach((parte, i) => {
         if (parte.cor === id) { viewer?.colorir(i, filamento(v).hex); if (partesAtuais) partesAtuais[i].cor = filamento(v).hex; }
       });
+      if (partesAtuais) dadosDeImpressao(partesAtuais);
       return;
     }
     if (p.tipo === 'texto') {

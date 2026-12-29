@@ -117,6 +117,30 @@ import("/base.stl");
 translate([0, 0, 10]) linear_extrude(1.2) text(nome, size = 8, font = fonte, halign = "center");
 ```
 
+## Impressão: Bambu Lab A1, bico 0,4 mm
+
+Os modelos de exemplo foram dimensionados para essa máquina, priorizando acabamento:
+
+- **Alturas em camadas inteiras.** A base tem altura múltipla de 0,8 mm (12,8 mm no topo de lápis,
+  3,2 mm no chaveiro e na plaquinha), então as letras começam exatamente numa troca de camada
+  tanto em 0,16 mm quanto em 0,20 mm. As duas cores ficam separadas por altura: é **uma troca
+  de filamento só**, com AMS lite ou com pausa na camada.
+- **Relevo** em passos de 0,4 mm (0,8 a 2,4 mm).
+- **Traços mínimos.** As letras nunca ficam menores que 9 mm (chaveiro) ou 8 mm (plaquinha);
+  se o nome é longo, a peça alarga em vez de encolher a letra. A moldura da plaquinha tem
+  1,68 mm (4 passadas de 0,42 mm) e o contorno mínimo é 1,8 mm.
+- **Primeira camada chanfrada** em 0,4 mm, contra o "pé de elefante".
+- **Sem suporte.** O túnel do lápis tem teto em gota.
+
+Ao abrir um link de pedido, o painel mostra a altura da troca de cor (Z e número da camada)
+e as cores de cada parte.
+
+Ponto de partida no Bambu Studio (ajuste depois da primeira peça de teste): perfil
+*0.16mm Optimal @BBL A1*, 3 paredes, costura alinhada, sem suporte e sem aba.
+
+Ao criar um modelo novo, siga as mesmas regras: alturas múltiplas de 0,8 mm, paredes
+múltiplas de 0,42 mm e nenhum detalhe mais fino que 0,45 mm.
+
 ## Testar um link de pedido
 
 Qualquer página de produto com `&pedido=TESTE` no endereço mostra os botões de download:

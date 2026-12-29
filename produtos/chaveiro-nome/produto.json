@@ -37,8 +37,8 @@
       "id": "contorno",
       "tipo": "numero",
       "rotulo": "Contorno",
-      "min": 1.6,
-      "max": 4,
+      "min": 1.8,
+      "max": 3.6,
       "passo": 0.2,
       "unidade": "mm",
       "padrao": 2.4
@@ -49,7 +49,7 @@
       "rotulo": "Relevo das letras",
       "min": 0.8,
       "max": 2.4,
-      "passo": 0.2,
+      "passo": 0.4,
       "unidade": "mm",
       "padrao": 1.2
     },
