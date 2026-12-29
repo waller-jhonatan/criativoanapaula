@@ -7,7 +7,7 @@ function texturaMesa() {
   const c = document.createElement('canvas');
   c.width = c.height = 1024;
   const g = c.getContext('2d');
-  g.strokeStyle = 'rgba(40,30,20,0.16)';
+  g.strokeStyle = 'rgba(235,225,255,0.2)';
   g.lineWidth = 2;
   for (let i = 0; i <= 1024; i += 32) {
     g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 1024); g.stroke();
@@ -27,7 +27,7 @@ function texturaMesa() {
 }
 
 export class Viewer {
-  constructor(el, { interativo = true, girar = true, tamanho = null } = {}) {
+  constructor(el, { interativo = true, girar = true, tamanho = null, mesa = true } = {}) {
     this.el = el;
     this.tamanhoFixo = tamanho;
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: !interativo });
@@ -41,14 +41,14 @@ export class Viewer {
     this.camera = new THREE.PerspectiveCamera(32, 1, 1, 5000);
     this.camera.position.set(60, 70, 120);
 
-    this.scene.add(new THREE.HemisphereLight(0xffffff, 0xe6d9c4, 1.25));
+    this.scene.add(new THREE.HemisphereLight(0xffffff, 0xb9a6e8, 1.3));
     this.luz = new THREE.DirectionalLight(0xffffff, 2.4);
     this.luz.castShadow = true;
     this.luz.shadow.mapSize.set(1024, 1024);
     this.luz.shadow.bias = -0.0005;
     this.luz.shadow.radius = 6;
     this.scene.add(this.luz, this.luz.target);
-    const contra = new THREE.DirectionalLight(0xfff1dd, 0.7);
+    const contra = new THREE.DirectionalLight(0xd9c8ff, 0.9);
     contra.position.set(-80, 40, -60);
     this.scene.add(contra);
 
@@ -57,10 +57,11 @@ export class Viewer {
       new THREE.MeshBasicMaterial({ map: texturaMesa(), transparent: true, depthWrite: false })
     );
     this.mesa.rotation.x = -Math.PI / 2;
-    this.sombra = new THREE.Mesh(new THREE.PlaneGeometry(320, 320), new THREE.ShadowMaterial({ opacity: 0.2 }));
+    this.sombra = new THREE.Mesh(new THREE.PlaneGeometry(320, 320), new THREE.ShadowMaterial({ opacity: 0.38 }));
     this.sombra.rotation.x = -Math.PI / 2;
     this.sombra.position.y = 0.02;
     this.sombra.receiveShadow = true;
+    this.mesa.visible = mesa;
     this.scene.add(this.mesa, this.sombra);
 
     this.grupo = new THREE.Group();

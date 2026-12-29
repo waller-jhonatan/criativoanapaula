@@ -1,7 +1,7 @@
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/instrument-sans';
 import './style.css';
-import { config, produtos, porId, valoresPadrao, construir, limparTexto } from './catalogo.js';
+import { config, produtos, porId, valoresPadrao, construir, filamento } from './catalogo.js';
 import { Viewer } from './viewer.js';
 import { paginaProduto } from './produto.js';
 import { urlWhatsApp } from './pedido.js';
@@ -15,28 +15,52 @@ for (const f of config.fontes) {
 
 const app = document.getElementById('app');
 let limpar = null;
+const urlDuvida = urlWhatsApp('Olá! Vim pelo catálogo e queria tirar uma dúvida.');
 
-function cabecalho() {
+/* ---------- favoritos (ficam salvos no aparelho) ---------- */
+const CHAVE = 'cap:favoritos';
+let favoritos = new Set();
+try { favoritos = new Set(JSON.parse(localStorage.getItem(CHAVE) || '[]')); } catch {}
+function alternarFavorito(id) {
+  favoritos.has(id) ? favoritos.delete(id) : favoritos.add(id);
+  try { localStorage.setItem(CHAVE, JSON.stringify([...favoritos])); } catch {}
+  document.querySelectorAll(`[data-fav="${id}"]`).forEach((b) => b.setAttribute('aria-pressed', String(favoritos.has(id))));
+}
+app.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-fav]');
+  if (!b) return;
+  e.preventDefault();
+  alternarFavorito(b.dataset.fav);
+});
+const botaoFav = (p, classe = '') => `<button class="fav ${classe}" data-fav="${h(p.id)}" aria-pressed="${favoritos.has(p.id)}" aria-label="Favoritar ${h(p.nome)}">${icone.coracao}</button>`;
+
+const precoTexto = (p) => (typeof p.preco === 'number' ? p.preco.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : 'Sob consulta');
+
+/* ---------- partes fixas da interface ---------- */
+function cabecalho(busca = '') {
   return `
   <header class="topo">
     <a class="marca" href="#/" aria-label="${h(config.nome)} — início">
       <span class="marca-selo">${icone.cubo}</span>
       <span class="marca-nome">${h(config.nome)}</span>
     </a>
-    <a class="btn btn-fantasma btn-p" href="${urlWhatsApp('Olá! Vim pelo catálogo e queria tirar uma dúvida.')}" target="_blank" rel="noopener">${icone.whats}<span>Falar no WhatsApp</span></a>
+    <label class="busca">${icone.busca}<input id="busca" type="search" placeholder="Buscar peças…" value="${h(busca)}" autocomplete="off" aria-label="Buscar peças"></label>
   </header>`;
 }
 
-function rodape() {
+function barra(ativa) {
+  const item = (id, href, rotulo, ic, extra = '') => `<a class="barra-item ${ativa === id ? 'ativo' : ''}" href="${href}" ${extra} ${ativa === id ? 'aria-current="page"' : ''}>${ic}<span>${rotulo}</span></a>`;
   return `
-  <footer class="rodape">
-    <span class="marca-selo">${icone.cubo}</span>
-    <p><strong>${h(config.nome)}</strong> · ${h(config.slogan)}</p>
-    <p class="fraco">Cada peça é gerada e impressa especialmente para o seu pedido.</p>
-  </footer>`;
+  <nav class="barra" aria-label="Navegação">
+    ${item('inicio', '#/', 'Início', icone.inicio)}
+    ${item('favoritos', '#/favoritos', 'Favoritos', icone.coracao)}
+    <a class="barra-centro ${ativa === 'catalogo' ? 'ativo' : ''}" href="#/catalogo" aria-label="Catálogo">${icone.grade}</a>
+    ${item('como', '#/como-funciona', 'Ajuda', icone.info)}
+    ${item('whats', urlDuvida, 'WhatsApp', icone.whats, 'target="_blank" rel="noopener"')}
+  </nav>`;
 }
 
-/* ---------- miniaturas do catálogo (renderizadas a partir do modelo real) ---------- */
+/* ---------- fotos dos cartões (renderizadas a partir do modelo real) ---------- */
 const miniaturas = new Map();
 let fila = Promise.resolve();
 function miniatura(produto) {
@@ -44,8 +68,7 @@ function miniatura(produto) {
   if (!miniaturas.has(produto.id)) {
     miniaturas.set(produto.id, (fila = fila.catch(() => {}).then(async () => {
       const partes = await construir(produto, valoresPadrao(produto));
-      const caixa = document.createElement('div');
-      const v = new Viewer(caixa, { interativo: false, girar: false, tamanho: { w: 560, h: 440 } });
+      const v = new Viewer(document.createElement('div'), { interativo: false, girar: false, mesa: false, tamanho: { w: 520, h: 520 } });
       v.mostrar(partes, { reenquadrar: true });
       const url = v.foto();
       v.destruir();
@@ -54,130 +77,217 @@ function miniatura(produto) {
   }
   return miniaturas.get(produto.id);
 }
+function carregarFotos(raiz = app) {
+  raiz.querySelectorAll('[data-foto]').forEach((el) => {
+    miniatura(porId(el.dataset.foto)).then((url) => {
+      if (!el.isConnected || el.querySelector('img')) return;
+      const img = new Image();
+      img.alt = '';
+      img.src = url;
+      el.prepend(img);
+    }).catch(() => {});
+  });
+}
 
 function cartao(p) {
   return `
-  <a class="cartao" href="#/p/${h(p.id)}" data-id="${h(p.id)}" data-tipo="${p.personalizavel ? 'sob-medida' : 'pronto'}">
-    <div class="cartao-foto"><span class="etiqueta ${p.personalizavel ? 'etiqueta-cor' : ''}">${p.personalizavel ? 'Personalizável' : 'Pronto'}</span></div>
-    <div class="cartao-texto">
-      <span class="sobre">${h(p.categoria || '')}</span>
-      <h3>${h(p.nome)}</h3>
-      <p>${h(p.resumo || '')}</p>
-      <span class="cartao-acao">${p.personalizavel ? 'Personalizar' : 'Ver peça'} ${icone.seta}</span>
-    </div>
-  </a>`;
+  <article class="cartao" data-tipo="${p.personalizavel ? 'sob-medida' : 'pronto'}" data-busca="${h((p.nome + ' ' + (p.categoria || '') + ' ' + (p.resumo || '')).toLowerCase())}">
+    <div class="cartao-foto" data-foto="${h(p.id)}">${botaoFav(p)}${p.personalizavel ? `<span class="selo">${icone.pincel} Personalizável</span>` : ''}</div>
+    <h3><a href="#/p/${h(p.id)}">${h(p.nome)}</a></h3>
+    <p class="preco">${precoTexto(p)}</p>
+  </article>`;
 }
 
+function ligarBusca() {
+  const campo = app.querySelector('#busca');
+  campo?.addEventListener('input', () => {
+    if (!location.hash.startsWith('#/catalogo')) {
+      sessionStorage.setItem('cap:busca', campo.value);
+      location.hash = '#/catalogo';
+    }
+  });
+}
+
+/* ---------- início ---------- */
 function paginaInicial() {
-  const vitrine = produtos.find((p) => p.tipo === 'parametrico' && p.parametros.some((x) => x.tipo === 'texto'));
-  const campoTexto = vitrine?.parametros.find((x) => x.tipo === 'texto');
+  const vitrine = produtos.find((p) => p.personalizavel) || produtos[0];
+  const pronto = produtos.find((p) => !p.personalizavel);
   app.innerHTML = `
   ${cabecalho()}
-  <main>
-    <section class="heroi">
-      <div class="heroi-texto">
+  <main class="inicio">
+    <section class="faixa faixa-heroi">
+      <div class="faixa-texto">
         <span class="sobre">${h(config.slogan)}</span>
-        <h1>Escreva um nome.<br><em>A gente imprime.</em></h1>
-        <p class="lide">Escolha uma peça, deixe do seu jeito e veja em 3D como ela vai ficar. O pedido chega pronto no nosso WhatsApp.</p>
-        ${vitrine ? `
-        <form class="teste" autocomplete="off">
-          <label for="teste-nome">Teste com um nome</label>
-          <div class="teste-linha">
-            <input id="teste-nome" type="text" maxlength="${campoTexto.max || 12}" value="${h(campoTexto.padrao)}" spellcheck="false" enterkeyhint="go">
-            <button class="btn btn-primario" type="submit">Personalizar ${icone.seta}</button>
-          </div>
-        </form>` : ''}
+        <h1>Seu nome,<br>impresso em 3D</h1>
+        <a class="btn btn-claro" href="#/p/${h(vitrine.id)}">Personalizar</a>
       </div>
-      <div class="heroi-palco">
-        <div class="palco" id="palco-heroi"><div class="carregando"><i></i><span>Preparando o modelo 3D…</span></div></div>
-        <span class="adesivo adesivo-a">gira com o dedo</span>
-        ${vitrine ? `<span class="adesivo adesivo-b">${h(vitrine.nome)}</span>` : ''}
-      </div>
+      <div class="faixa-palco" id="palco-heroi"><div class="carregando"><i></i></div></div>
     </section>
 
-    <section class="passos" aria-label="Como funciona">
-      <div class="passo"><b>1</b><div><h3>Escolha a peça</h3><p>No catálogo abaixo tem peça pronta e peça para personalizar.</p></div></div>
-      <div class="passo"><b>2</b><div><h3>Deixe do seu jeito</h3><p>Nome, tamanho e cores. A prévia em 3D muda na hora.</p></div></div>
-      <div class="passo"><b>3</b><div><h3>Peça pelo WhatsApp</h3><p>O pedido vai com todas as escolhas e o modelo já gerado.</p></div></div>
+    <section class="secao">
+      <div class="secao-topo"><h2>Populares</h2><a href="#/catalogo">Ver tudo</a></div>
+      <div class="trilho">${produtos.map(cartao).join('')}</div>
     </section>
 
-    <section class="catalogo" id="catalogo">
-      <div class="catalogo-topo">
-        <h2>Catálogo</h2>
-        <div class="filtros" role="group" aria-label="Filtrar catálogo">
-          <button class="chip ativo" data-filtro="todos">Tudo</button>
-          <button class="chip" data-filtro="sob-medida">Personalizáveis</button>
-          <button class="chip" data-filtro="pronto">Prontos</button>
-        </div>
+    ${pronto ? `
+    <a class="faixa faixa-2" href="#/p/${h(pronto.id)}">
+      <div class="faixa-texto">
+        <span class="sobre">Pronta entrega</span>
+        <h2>${h(pronto.nome)}</h2>
+        <span class="btn btn-claro">Ver peça</span>
       </div>
-      <div class="grade">${produtos.map(cartao).join('')}</div>
+      <div class="faixa-foto" data-foto="${h(pronto.id)}"></div>
+    </a>` : ''}
+
+    <section class="secao" id="como-funciona">
+      <div class="secao-topo"><h2>Como funciona</h2></div>
+      <ol class="passos">
+        <li><b>1</b><div><h3>Escolha a peça</h3><p>Toque num produto para ver os detalhes.</p></div></li>
+        <li><b>2</b><div><h3>Deixe do seu jeito</h3><p>Nome, tamanho e cores. A prévia em 3D muda na hora.</p></div></li>
+        <li><b>3</b><div><h3>Peça pelo WhatsApp</h3><p>O pedido vai com todas as escolhas e o modelo já gerado.</p></div></li>
+      </ol>
     </section>
   </main>
-  ${rodape()}`;
+  ${barra(location.hash.includes('como-funciona') ? 'como' : 'inicio')}`;
 
-  // filtros
-  const grade = app.querySelector('.grade');
-  app.querySelector('.filtros').addEventListener('click', (e) => {
-    const b = e.target.closest('.chip');
-    if (!b) return;
-    app.querySelectorAll('.filtros .chip').forEach((c) => c.classList.toggle('ativo', c === b));
-    grade.querySelectorAll('.cartao').forEach((c) => (c.hidden = b.dataset.filtro !== 'todos' && c.dataset.tipo !== b.dataset.filtro));
-  });
+  ligarBusca();
+  if (location.hash.includes('como-funciona')) app.querySelector('#como-funciona').scrollIntoView();
 
-  // vitrine 3D viva
-  let viewer, vivo = true, temporizador, pedidoAtual = 0;
+  let viewer, vivo = true;
   const palco = app.querySelector('#palco-heroi');
-  const entrada = app.querySelector('#teste-nome');
-  async function atualizar() {
-    const n = ++pedidoAtual;
-    const valores = valoresPadrao(vitrine);
-    valores[campoTexto.id] = limparTexto(entrada.value, campoTexto.max).trim() || campoTexto.padrao;
-    try {
-      const partes = await construir(vitrine, valores);
-      if (!vivo || n !== pedidoAtual) return;
-      if (!viewer) { palco.innerHTML = ''; viewer = new Viewer(palco); }
-      viewer.mostrar(partes);
-    } catch (err) {
-      if (vivo && !viewer) palco.innerHTML = `<div class="carregando"><span>Não foi possível carregar a prévia 3D neste aparelho.</span></div>`;
-    }
-  }
-  if (vitrine) {
-    atualizar().then(() => {
-      // depois da vitrine, gera as fotos dos cartões
-      grade.querySelectorAll('.cartao').forEach((c) => {
-        miniatura(porId(c.dataset.id)).then((url) => {
-          if (!c.isConnected) return;
-          const img = new Image();
-          img.alt = '';
-          img.src = url;
-          c.querySelector('.cartao-foto').prepend(img);
-        }).catch(() => {});
-      });
-    });
-    entrada.addEventListener('input', () => { clearTimeout(temporizador); temporizador = setTimeout(atualizar, 220); });
-    app.querySelector('.teste').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const nome = limparTexto(entrada.value, campoTexto.max).trim();
-      location.hash = `#/p/${vitrine.id}` + (nome ? `?${new URLSearchParams({ [campoTexto.id]: nome })}` : '');
-    });
-  }
-  return () => { vivo = false; clearTimeout(temporizador); viewer?.destruir(); };
+  construir(vitrine, valoresPadrao(vitrine)).then((partes) => {
+    if (!vivo) return;
+    palco.innerHTML = '';
+    viewer = new Viewer(palco, { mesa: false });
+    viewer.mostrar(partes);
+    carregarFotos();
+  }).catch(() => { if (vivo) { palco.innerHTML = ''; carregarFotos(); } });
+  return () => { vivo = false; viewer?.destruir(); };
 }
 
+/* ---------- catálogo e favoritos ---------- */
+function paginaCatalogo({ soFavoritos = false } = {}) {
+  const buscaInicial = soFavoritos ? '' : sessionStorage.getItem('cap:busca') || '';
+  sessionStorage.removeItem('cap:busca');
+  const lista = soFavoritos ? produtos.filter((p) => favoritos.has(p.id)) : produtos;
+  app.innerHTML = `
+  ${cabecalho(buscaInicial)}
+  <main class="lista">
+    <div class="secao-topo">
+      <h1>${soFavoritos ? 'Favoritos' : 'Catálogo'}</h1>
+      <span class="fraco" id="contagem"></span>
+    </div>
+    ${soFavoritos ? '' : `
+    <div class="filtros" role="group" aria-label="Filtrar catálogo">
+      <button class="chip ativo" data-filtro="todos">Tudo</button>
+      <button class="chip" data-filtro="sob-medida">Personalizáveis</button>
+      <button class="chip" data-filtro="pronto">Prontos</button>
+    </div>`}
+    <div class="grade">${lista.map(cartao).join('')}</div>
+    <p class="vazio" id="vazio" hidden>${soFavoritos ? 'Toque no coração de uma peça para guardá-la aqui.' : 'Nenhuma peça encontrada. Tente outra palavra.'}</p>
+  </main>
+  ${barra(soFavoritos ? 'favoritos' : 'catalogo')}`;
+
+  const campo = app.querySelector('#busca');
+  let filtro = 'todos';
+  const semAcento = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  function aplicar() {
+    const termo = semAcento(campo.value.trim());
+    let visiveis = 0;
+    app.querySelectorAll('.grade .cartao').forEach((c) => {
+      const ok = (filtro === 'todos' || c.dataset.tipo === filtro) && (!termo || semAcento(c.dataset.busca).includes(termo));
+      c.hidden = !ok;
+      if (ok) visiveis++;
+    });
+    app.querySelector('#vazio').hidden = visiveis > 0;
+    app.querySelector('#contagem').textContent = `${visiveis} ${visiveis === 1 ? 'peça' : 'peças'}`;
+  }
+  campo.addEventListener('input', aplicar);
+  app.querySelector('.filtros')?.addEventListener('click', (e) => {
+    const b = e.target.closest('.chip');
+    if (!b) return;
+    filtro = b.dataset.filtro;
+    app.querySelectorAll('.filtros .chip').forEach((c) => c.classList.toggle('ativo', c === b));
+    aplicar();
+  });
+  aplicar();
+  if (buscaInicial) { campo.focus(); campo.setSelectionRange(campo.value.length, campo.value.length); }
+  carregarFotos();
+  return null;
+}
+
+/* ---------- detalhes do produto ---------- */
+function paginaDetalhe(produto) {
+  const opcoes = produto.parametros.filter((p) => p.tipo !== 'cor');
+  const temCor = produto.parametros.some((p) => p.tipo === 'cor');
+  app.innerHTML = `
+  <header class="topo topo-interno">
+    <a class="redondo" href="#/catalogo" aria-label="Voltar para o catálogo">${icone.voltar}</a>
+    <strong>Detalhes</strong>
+    ${botaoFav(produto, 'redondo')}
+  </header>
+  <main class="detalhe">
+    <section class="detalhe-palco">
+      <div class="palco palco-g" id="palco"><div class="carregando"><i></i><span>Carregando o modelo 3D…</span></div></div>
+    </section>
+    <section class="detalhe-texto">
+      <span class="sobre">${h(produto.categoria || '')}</span>
+      <h1>${h(produto.nome)}</h1>
+      <p class="preco preco-g">${precoTexto(produto)}</p>
+      <div class="etiquetas">
+        <span class="selo selo-solto">${produto.personalizavel ? `${icone.pincel} Personalizável` : 'Produto pronto'}</span>
+        <span class="selo selo-solto selo-neutro" id="tamanho" hidden></span>
+      </div>
+
+      <h2>Descrição</h2>
+      <p class="lide">${h(produto.descricao || produto.resumo || '')}</p>
+
+      ${opcoes.length ? `
+      <h2>O que você pode personalizar</h2>
+      <ul class="opcoes">${opcoes.map((p) => `<li>${h(p.rotulo)}</li>`).join('')}</ul>` : ''}
+
+      ${temCor ? `
+      <h2>Cores disponíveis</h2>
+      <div class="amostras">${config.filamentos.map((f) => `<i title="${h(f.nome)}" style="--cor:${f.hex}"></i>`).join('')}</div>` : ''}
+
+      ${produto.credito ? `<p class="fraco credito">${h(produto.credito)}</p>` : ''}
+    </section>
+  </main>
+  <div class="acao-fixa">
+    <a class="btn btn-fantasma btn-icone" href="${urlDuvida}" target="_blank" rel="noopener" aria-label="Tirar dúvida no WhatsApp">${icone.whats}</a>
+    <a class="btn btn-primario btn-cheio" href="#/p/${h(produto.id)}/personalizar">${produto.personalizavel ? `${icone.pincel} Personalizar` : 'Escolher cor e pedir'}</a>
+  </div>`;
+
+  let viewer, vivo = true;
+  const palco = app.querySelector('#palco');
+  const valores = valoresPadrao(produto);
+  construir(produto, valores).then((partes) => {
+    if (!vivo) return;
+    palco.innerHTML = '';
+    viewer = new Viewer(palco);
+    const t = viewer.mostrar(partes);
+    const mm = (n) => (Math.round(n * 10) / 10).toString().replace('.', ',');
+    const el = app.querySelector('#tamanho');
+    el.hidden = false;
+    el.textContent = `${produto.personalizavel ? 'Exemplo: ' : ''}${mm(t.x)} × ${mm(t.y)} × ${mm(t.z)} mm`;
+  }).catch(() => { if (vivo) palco.innerHTML = '<div class="carregando"><span>Não foi possível carregar a prévia 3D neste aparelho.</span></div>'; });
+  return () => { vivo = false; viewer?.destruir(); };
+}
+
+/* ---------- rotas ---------- */
 function rota() {
   limpar?.();
   limpar = null;
   const [caminho, consulta = ''] = location.hash.replace(/^#/, '').split('?');
-  const m = caminho.match(/^\/p\/([\w-]+)/);
+  const m = caminho.match(/^\/p\/([\w-]+)(\/personalizar)?/);
   const produto = m && porId(m[1]);
   window.scrollTo(0, 0);
-  if (produto) {
-    document.title = `${produto.nome} · ${config.nome}`;
-    limpar = paginaProduto(app, produto, new URLSearchParams(consulta), { cabecalho, rodape });
-  } else {
-    document.title = `${config.nome} · ${config.slogan}`;
-    limpar = paginaInicial();
-  }
+  document.title = `${produto ? produto.nome + ' · ' : ''}${config.nome}`;
+  if (produto && (m[2] || consulta)) limpar = paginaProduto(app, produto, new URLSearchParams(consulta));
+  else if (produto) limpar = paginaDetalhe(produto);
+  else if (caminho === '/catalogo') limpar = paginaCatalogo();
+  else if (caminho === '/favoritos') limpar = paginaCatalogo({ soFavoritos: true });
+  else limpar = paginaInicial();
 }
 window.addEventListener('hashchange', rota);
 rota();

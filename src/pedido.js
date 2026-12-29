@@ -13,7 +13,7 @@ export function linkDoPedido(produto, valores, extra = {}) {
   const q = new URLSearchParams();
   for (const p of produto.parametros) q.set(p.id, String(valores[p.id]));
   for (const [k, v] of Object.entries(extra)) q.set(k, String(v));
-  return `${location.origin}${location.pathname}#/p/${produto.id}?${q}`;
+  return `${location.origin}${location.pathname}#/p/${produto.id}/personalizar?${q}`;
 }
 
 export function mensagem({ produto, valores, codigo, quantidade, cliente, obs, tamanho, link }) {

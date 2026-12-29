@@ -46,7 +46,7 @@ function controle(p, v, amostra) {
   return '';
 }
 
-export function paginaProduto(app, produto, consulta, { cabecalho, rodape }) {
+export function paginaProduto(app, produto, consulta) {
   const doLink = Object.fromEntries(consulta);
   let valores = normalizar(produto, { ...valoresPadrao(produto), ...doLink });
   const pedido = consulta.get('pedido') ? limparTexto(consulta.get('pedido'), 16) : null;
@@ -60,10 +60,13 @@ export function paginaProduto(app, produto, consulta, { cabecalho, rodape }) {
     : null;
 
   app.innerHTML = `
-  ${cabecalho()}
+  <header class="topo topo-interno">
+    <a class="redondo" href="#/p/${h(produto.id)}" aria-label="Voltar para os detalhes">${icone.voltar}</a>
+    <strong>Personalizar</strong>
+    <span class="redondo redondo-vazio"></span>
+  </header>
   <main class="produto">
     <section class="produto-palco">
-      <a class="voltar" href="#/">${icone.voltar} Catálogo</a>
       <div class="palco palco-g" id="palco"><div class="carregando"><i></i><span>Gerando o modelo 3D…</span></div></div>
       <div class="palco-info">
         <span class="pilula" id="tamanho" hidden></span>
@@ -84,7 +87,6 @@ export function paginaProduto(app, produto, consulta, { cabecalho, rodape }) {
       </div>` : ''}
       <span class="sobre">${h(produto.categoria || '')} · ${produto.personalizavel ? 'Personalizável' : 'Produto pronto'}</span>
       <h1>${h(produto.nome)}</h1>
-      <p class="lide">${h(produto.descricao || produto.resumo || '')}</p>
 
       <form class="controles" id="controles" autocomplete="off">
         ${forma.length ? `<fieldset><legend>Do seu jeito</legend>${forma.map((p) => controle(p, valores[p.id], amostra)).join('')}</fieldset>` : ''}
@@ -98,11 +100,10 @@ export function paginaProduto(app, produto, consulta, { cabecalho, rodape }) {
           <span class="sobre">${preco ? 'Valor por unidade' : 'Valor'}</span>
           <strong>${preco || 'Combinado no WhatsApp'}</strong>
         </div>
-        <button class="btn btn-whats" id="pedir">${icone.whats}<span>Pedir pelo WhatsApp</span></button>
+        <button class="btn btn-primario" id="pedir">${icone.whats}<span>Pedir pelo WhatsApp</span></button>
       </div>
     </section>
   </main>
-  ${rodape()}
 
   <dialog class="folha" id="folha">
     <form method="dialog" class="folha-corpo" id="folha-form">

@@ -119,7 +119,7 @@ translate([0, 0, 10]) linear_extrude(1.2) text(nome, size = 8, font = fonte, hal
 ## Testar um link de pedido
 
 Qualquer página de produto com `&pedido=TESTE` no endereço mostra os botões de download:
-`#/p/chaveiro-nome?nome=Ana&pedido=TESTE`
+`#/p/chaveiro-nome/personalizar?nome=Ana&pedido=TESTE`
 
 ## Créditos e licenças
 

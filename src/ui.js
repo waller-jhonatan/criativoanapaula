@@ -1,9 +1,17 @@
 // Pequenos utilitários de interface.
 export const h = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-export const icone = {
-  whats: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3.500 20.500l1.300-4.600A8.500 8.500 0 1 1 8.200 19.300z"/><path fill="currentColor" d="M9.200 7.600c-.3 0-.6.100-.8.400-.4.500-.8 1.100-.8 2 0 1.800 1.700 3.900 3.300 5 1.500 1 2.900 1.400 3.700 1.400.900 0 1.700-.500 2-1.200.2-.5.200-.900.100-1.100l-2.100-1.100c-.2-.1-.500 0-.6.200l-.7.9c-.2.2-.4.2-.6.100-.900-.4-2.100-1.400-2.700-2.500-.1-.2-.1-.4.100-.6l.6-.7c.1-.2.2-.4.100-.600l-.9-2c-.1-.2-.3-.200-.700-.200z"/></svg>',
-  seta: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>',
-  voltar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6 6-6-6 6-6"/></svg>',
-  cubo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3 20 7.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg>',
-};
 
+const traco = (d, extra = '') => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="${d}"/>${extra}</svg>`;
+
+export const icone = {
+  whats: traco('M3.5 20.5l1.3-4.6A8.5 8.5 0 1 1 8.2 19.3z', '<path fill="currentColor" d="M9.2 7.6c-.3 0-.6.1-.8.4-.4.5-.8 1.1-.8 2 0 1.8 1.7 3.9 3.3 5 1.5 1 2.9 1.4 3.7 1.4.9 0 1.7-.5 2-1.2.2-.5.2-.9.1-1.1l-2.1-1.1c-.2-.1-.5 0-.6.2l-.7.9c-.2.2-.4.2-.6.1-.9-.4-2.1-1.4-2.7-2.5-.1-.2-.1-.4.1-.6l.6-.7c.1-.2.2-.4.1-.6l-.9-2c-.1-.2-.3-.2-.7-.2z"/>'),
+  seta: traco('M5 12h14m-6-6 6 6-6 6'),
+  voltar: traco('M19 12H5m6 6-6-6 6-6'),
+  cubo: traco('M12 3 20 7.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9'),
+  inicio: traco('M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z'),
+  coracao: traco('M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z'),
+  grade: traco('M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM13.5 13.5h6v6h-6z'),
+  info: traco('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5.5M12 7.6v.1'),
+  busca: traco('M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM20 20l-4.8-4.8'),
+  pincel: traco('M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19zM14 7l3 3'),
+};

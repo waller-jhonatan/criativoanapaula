@@ -21,7 +21,7 @@
     { "id": "relevo", "tipo": "numero", "rotulo": "Relevo das letras", "min": 0.8, "max": 2.4, "passo": 0.2, "unidade": "mm", "padrao": 1.4 },
     { "id": "diametro_lapis", "tipo": "opcao", "rotulo": "Tipo de lápis", "padrao": 7.8, "ajuda": "O lápis jumbo pede letras de pelo menos 16 mm; a peça ajusta sozinha.",
       "opcoes": [ { "valor": 7.8, "rotulo": "Padrão" }, { "valor": 10.5, "rotulo": "Jumbo" } ] },
-    { "id": "cor_base", "tipo": "cor", "rotulo": "Cor da base", "padrao": "azul" },
+    { "id": "cor_base", "tipo": "cor", "rotulo": "Cor da base", "padrao": "roxo" },
     { "id": "cor_letras", "tipo": "cor", "rotulo": "Cor das letras", "padrao": "branco" }
   ]
 }

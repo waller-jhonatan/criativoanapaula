@@ -14,7 +14,8 @@
     { "id": "laranja", "nome": "Laranja", "hex": "#FF7A1A" },
     { "id": "vermelho", "nome": "Vermelho", "hex": "#E5322D" },
     { "id": "rosa", "nome": "Rosa", "hex": "#FF6FA9" },
-    { "id": "lilas", "nome": "Lilás", "hex": "#A07BEA" }
+    { "id": "lilas", "nome": "Lilás", "hex": "#B79CF5" },
+    { "id": "roxo", "nome": "Roxo", "hex": "#7C3AED" }
   ],
   "fontes": [
     { "id": "Comic Neue:style=Bold", "nome": "Divertida", "css": "Comic Neue", "peso": 700, "arquivo": "ComicNeue-Bold.ttf" },
