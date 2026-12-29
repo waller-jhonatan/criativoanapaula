@@ -7,7 +7,7 @@
   "ordem": 7,
   "preco": null,
   "credito": "Design: Encanto3D (MakerWorld).",
-  "fotos": ["render.png"],
+  "giro": { "arquivo": "giro.webp", "quadros": 24, "colunas": 6, "cor": "cor", "inicio": 0 },
   "ilustracao": { "arquivo": "ilustracao.svg", "cores": { "c1": "cor" } },
   "original": {
     "arquivo": "coroa jesus.3mf",

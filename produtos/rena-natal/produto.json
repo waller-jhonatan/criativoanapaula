@@ -8,7 +8,7 @@
   "preco": null,
   "tamanho": "13,5 cm de altura",
   "credito": "Design: SabreDesign (MakerWorld).",
-  "fotos": ["render.png"],
+  "giro": { "arquivo": "giro.webp", "quadros": 24, "colunas": 6, "cor": "cor", "inicio": 9 },
   "ilustracao": { "arquivo": "ilustracao.svg", "cores": { "c1": "cor" } },
   "original": {
     "arquivo": "Rena natal.3mf",

@@ -205,7 +205,10 @@ export function paginaProduto(app, produto, consulta) {
   async function gerar() {
     if (produto.sem3d) {
       palco.classList.add('palco-ilustra');
-      palco.innerHTML = ilustrar(produto, valores);
+      // mantém o ângulo em que a pessoa deixou a peça ao trocar a cor ou o texto
+      const antes = palco.querySelector('.giro');
+      palco.innerHTML = ilustrar(produto, valores, { quadro: antes ? +antes.dataset.quadro : undefined });
+      if (antes?.dataset.mexeu) palco.querySelector('.giro').dataset.mexeu = '1';
       if (produto.tamanho) { const el = $('#tamanho'); el.hidden = false; el.textContent = produto.tamanho; }
       mudancas();
       return;

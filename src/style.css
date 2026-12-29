@@ -352,3 +352,17 @@ html { transition: background-color 0.2s; }
 .cartao-foto :root:not([data-tema='claro']) .ilustra { --traco: rgba(255, 255, 255, 0.34); }
 .ilustra svg { width: 74%; }
 label.btn { cursor: pointer; }
+
+/* ---------- vista 360° (folha de imagens da peça girando, tingida com a cor escolhida) ---------- */
+.giro { position: absolute; inset: 0; display: grid; place-items: center; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.giro.girando { cursor: grabbing; }
+.giro i { --pos: calc(var(--qx) * 100% / (var(--cols) - 1)) calc(var(--qy) * 100% / (var(--lins) - 1)); --tam: calc(var(--cols) * 100%) calc(var(--lins) * 100%);
+  position: relative; isolation: isolate; height: min(94%, 100cqw); aspect-ratio: 1; max-width: 100%;
+  background: var(--folha) var(--pos) / var(--tam) no-repeat; filter: drop-shadow(0 16px 20px rgba(10, 6, 30, 0.3)); }
+.giro i::after { content: ''; position: absolute; inset: 0; background: color-mix(in srgb, var(--c1) 90%, #fff); mix-blend-mode: multiply;
+  -webkit-mask: var(--folha) var(--pos) / var(--tam) no-repeat; mask: var(--folha) var(--pos) / var(--tam) no-repeat; transition: background-color 0.2s; }
+.palco:has(.giro) { container-type: inline-size; }
+.cartao-foto .giro { cursor: inherit; container-type: inline-size; }
+.cartao-foto .giro i { height: 92%; }
+.giro-detalhe { position: absolute; right: 10px; bottom: 10px; width: 38%; max-width: 210px; aspect-ratio: 1; border-radius: 18px; border: 1px solid var(--linha); background: var(--sup); overflow: hidden; pointer-events: none; }
+.giro-detalhe .ilustra svg { width: 150%; max-height: none; transform: translate(-4%, -22%); filter: none; }

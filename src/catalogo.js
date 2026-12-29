@@ -25,6 +25,8 @@ export const produtos = Object.entries(fichas)
       personalizavel: parametros.some((p) => p.tipo !== 'cor'),
       // produto "original": o arquivo 3D fica com a loja; o site mostra um desenho no lugar da prévia 3D
       sem3d: ficha.tipo === 'original',
+      // vista 360°: uma folha de imagens da peça girando (ver README)
+      giroUrl: ficha.giro ? arquivos[`${pasta}/${ficha.giro.arquivo}`] : null,
       // fotos reais do produto (arquivos na própria pasta); a primeira vira a capa
       fotosUrl: (ficha.fotos || (ficha.capa ? [ficha.capa] : [])).map((f) => arquivos[`${pasta}/${f}`]).filter(Boolean),
     };
@@ -45,7 +47,22 @@ export function ativo(regra, valores) {
 const escapar = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 /** Desenho do produto com as cores e o texto escolhidos (para produtos sem prévia 3D). */
-export function ilustrar(produto, valores = valoresPadrao(produto)) {
+export function ilustrar(produto, valores = valoresPadrao(produto), { quadro, mini = true } = {}) {
+  const il = produto.ilustracao;
+  if (produto.giroUrl) {
+    const g = produto.giro;
+    const q = quadro ?? g.inicio ?? 0;
+    const linhas = Math.ceil(g.quadros / g.colunas);
+    // o desenho entra como detalhe quando há um texto para mostrar (ex.: gravação da plaquinha)
+    const p = il?.texto && produto.parametros.find((x) => x.id === il.texto.param);
+    const temTexto = p && ((ativo(p, valores) && String(valores[p.id]).trim()) || Object.keys(il.texto.vazio || {}).some((k) => Object.values(valores).includes(k)));
+    const detalhe = mini && temTexto ? `<div class="giro-detalhe">${desenhar(produto, valores)}</div>` : '';
+    return `<div class="giro" data-quadros="${g.quadros}" data-colunas="${g.colunas}" data-quadro="${q}" style="--folha:url('${produto.giroUrl}');--c1:${filamento(valores[g.cor]).hex};--cols:${g.colunas};--lins:${linhas};--qx:${q % g.colunas};--qy:${Math.floor(q / g.colunas)}"><i></i>${detalhe}</div>`;
+  }
+  return desenhar(produto, valores);
+}
+
+function desenhar(produto, valores) {
   const il = produto.ilustracao;
   let svg = (il && desenhos[`${produto.pasta}/${il.arquivo}`]) || '';
   const estilo = Object.entries(il?.cores || {}).map(([v, id]) => `--${v}:${filamento(valores[id]).hex}`);
