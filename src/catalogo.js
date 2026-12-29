@@ -22,7 +22,8 @@ export const produtos = Object.entries(fichas)
       parametros,
       partes: ficha.partes || [{ id: null, rotulo: 'Peça', cor: primeiraCor?.id }],
       personalizavel: parametros.some((p) => p.tipo !== 'cor'),
-      capaUrl: ficha.capa ? arquivos[`${pasta}/${ficha.capa}`] : null,
+      // fotos reais do produto (arquivos na própria pasta); a primeira vira a capa
+      fotosUrl: (ficha.fotos || (ficha.capa ? [ficha.capa] : [])).map((f) => arquivos[`${pasta}/${f}`]).filter(Boolean),
     };
   })
   .filter((p) => !p.oculto)

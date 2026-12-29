@@ -83,8 +83,9 @@ Regras:
   `part` e desenhar só aquela parte quando `part == "<id>"` (e tudo quando `part == "all"`).
   Veja `produtos/chaveiro-nome/modelo.scad`.
 - `preco` é opcional. Sem ele aparece "Combinado no WhatsApp".
-- `capa` é opcional (ex.: `"capa": "foto.jpg"` na mesma pasta). Sem capa, a foto do cartão
-  é renderizada a partir do próprio modelo.
+- `fotos` é opcional: fotos reais da peça, na mesma pasta (ex.: `"fotos": ["foto1.jpg", "foto2.jpg"]`,
+  em `.jpg`, `.png` ou `.webp`). A primeira vira a capa do cartão na home e todas aparecem na galeria
+  da tela de detalhes, ao lado do modelo 3D. Sem fotos, o cartão mostra a imagem gerada do modelo.
 - `textmetrics()` está ligado: dá para medir o texto e fazê-lo caber numa largura/altura
   (veja `produtos/plaquinha-nome/modelo.scad`).
 

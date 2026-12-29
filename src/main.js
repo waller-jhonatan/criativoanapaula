@@ -64,7 +64,6 @@ function barra(ativa) {
 const miniaturas = new Map();
 let fila = Promise.resolve();
 function miniatura(produto) {
-  if (produto.capaUrl) return Promise.resolve(produto.capaUrl);
   if (!miniaturas.has(produto.id)) {
     miniaturas.set(produto.id, (fila = fila.catch(() => {}).then(async () => {
       const partes = await construir(produto, valoresPadrao(produto));
@@ -80,8 +79,9 @@ function miniatura(produto) {
 function carregarFotos(raiz = app) {
   raiz.querySelectorAll('[data-foto]').forEach((el) => {
     miniatura(porId(el.dataset.foto)).then((url) => {
-      if (!el.isConnected || el.querySelector('img')) return;
+      if (!el.isConnected || el.querySelector('img.render')) return;
       const img = new Image();
+      img.className = 'render';
       img.alt = '';
       img.src = url;
       el.prepend(img);
@@ -92,7 +92,7 @@ function carregarFotos(raiz = app) {
 function cartao(p) {
   return `
   <article class="cartao" data-tipo="${p.personalizavel ? 'sob-medida' : 'pronto'}" data-busca="${h((p.nome + ' ' + (p.categoria || '') + ' ' + (p.resumo || '')).toLowerCase())}">
-    <div class="cartao-foto" data-foto="${h(p.id)}">${botaoFav(p)}${p.personalizavel ? `<span class="selo">${icone.pincel} Personalizável</span>` : ''}</div>
+    <div class="cartao-foto ${p.fotosUrl.length ? 'tem-foto' : ''}" data-foto="${h(p.id)}">${p.fotosUrl.length ? `<img class="foto-real" src="${h(p.fotosUrl[0])}" alt="Foto de ${h(p.nome)}" loading="lazy">` : ''}${botaoFav(p)}${p.personalizavel ? `<span class="selo">${icone.pincel} Personalizável</span>` : ''}</div>
     <h3><a href="#/p/${h(p.id)}">${h(p.nome)}</a></h3>
     <p class="preco">${precoTexto(p)}</p>
   </article>`;
@@ -136,7 +136,9 @@ function paginaInicial() {
         <h2>${h(pronto.nome)}</h2>
         <span class="btn btn-claro">Ver peça</span>
       </div>
-      <div class="faixa-foto" data-foto="${h(pronto.id)}"></div>
+      ${pronto.fotosUrl.length
+        ? `<div class="faixa-foto faixa-foto-real"><img src="${h(pronto.fotosUrl[0])}" alt="Foto de ${h(pronto.nome)}"></div>`
+        : `<div class="faixa-foto" data-foto="${h(pronto.id)}"></div>`}
     </a>` : ''}
 
     <section class="secao" id="como-funciona">
@@ -229,6 +231,11 @@ function paginaDetalhe(produto) {
   <main class="detalhe">
     <section class="detalhe-palco">
       <div class="palco palco-g" id="palco"><div class="carregando"><i></i><span>Carregando o modelo 3D…</span></div></div>
+      ${produto.fotosUrl.length ? `
+      <div class="galeria" role="group" aria-label="Fotos e modelo 3D">
+        ${produto.fotosUrl.map((u, i) => `<button class="mini ${i === 0 ? 'ativo' : ''}" data-foto-url="${h(u)}" aria-label="Foto ${i + 1}"><img src="${h(u)}" alt=""></button>`).join('')}
+        <button class="mini mini-3d" data-foto-url="" aria-label="Ver em 3D">${icone.cubo}<span>3D</span></button>
+      </div>` : ''}
     </section>
     <section class="detalhe-texto">
       <span class="sobre">${h(produto.categoria || '')}</span>
@@ -261,6 +268,26 @@ function paginaDetalhe(produto) {
   let viewer, vivo = true;
   const palco = app.querySelector('#palco');
   const valores = valoresPadrao(produto);
+
+  // galeria: a foto real fica por cima do palco; "3D" volta para o modelo
+  const fotoGrande = document.createElement('img');
+  fotoGrande.className = 'palco-foto';
+  fotoGrande.alt = `Foto de ${produto.nome}`;
+  function verFoto(url) {
+    fotoGrande.hidden = !url;
+    if (url) fotoGrande.src = url;
+    palco.classList.toggle('com-foto', !!url);
+    app.querySelectorAll('.galeria .mini').forEach((b) => b.classList.toggle('ativo', b.dataset.fotoUrl === url));
+  }
+  if (produto.fotosUrl.length) {
+    palco.after(fotoGrande);
+    palco.parentElement.classList.add('tem-galeria');
+    verFoto(produto.fotosUrl[0]);
+    app.querySelector('.galeria').addEventListener('click', (e) => {
+      const b = e.target.closest('.mini');
+      if (b) verFoto(b.dataset.fotoUrl);
+    });
+  }
   construir(produto, valores).then((partes) => {
     if (!vivo) return;
     palco.innerHTML = '';
