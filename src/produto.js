@@ -82,8 +82,8 @@ export function paginaProduto(app, produto, consulta) {
         <p>Este link recria o modelo exatamente como o cliente escolheu.</p>
         <ul class="impressao" id="impressao" hidden></ul>
         <div class="producao-acoes">
-          <button class="btn btn-escuro btn-p" id="baixar-3mf">Baixar .3mf (cores separadas)</button>
-          <button class="btn btn-fantasma btn-p" id="baixar-stl">Baixar .stl</button>
+          <button class="btn btn-escuro btn-p" id="baixar-3mf">Baixar .3mf (duas cores)</button>
+          <button class="btn btn-fantasma btn-p" id="baixar-stl">Baixar .stl (uma cor só)</button>
         </div>
       </div>` : ''}
       <span class="sobre">${h(produto.categoria || '')} · ${produto.personalizavel ? 'Personalizável' : 'Produto pronto'}</span>
@@ -154,6 +154,7 @@ export function paginaProduto(app, produto, consulta) {
     const el = $('#impressao');
     if (!el) return;
     const linhas = ['Bambu Lab A1 · bico 0,4 mm · camada 0,16 ou 0,20 mm · sem suporte'];
+    if (partes.length > 1) linhas.push('Use o .3mf para imprimir em duas cores: cada parte já vem no seu filamento. O .stl é a peça inteira, sem cor.');
     if (partes.length > 1) {
       let z = Infinity;
       const v = partes[1].posicoes;
