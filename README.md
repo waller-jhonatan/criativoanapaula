@@ -124,7 +124,6 @@ Qualquer página de produto com `&pedido=TESTE` no endereço mostra os botões d
 
 ## Créditos e licenças
 
-- Topo de lápis: adaptado de "Chaveiro Paramétrico com Nome em Relevo", de Rodrigo Castro (CC-BY).
-  O original está em `produtos/topo-lapis-nome/original-rodrigo-castro.scad`.
+- Os quatro modelos de exemplo em `produtos/` são próprios do projeto.
 - [OpenSCAD WASM](https://github.com/openscad/openscad-wasm) (GPL-2.0-or-later), usado sem modificações.
 - Fontes em `public/fonts/`: Comic Neue, Lilita One, Pacifico, Titan One, Lobster (SIL OFL) e Chewy (Apache 2.0).

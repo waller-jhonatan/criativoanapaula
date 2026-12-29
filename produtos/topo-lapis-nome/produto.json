@@ -7,7 +7,6 @@
   "modelo": "modelo.scad",
   "ordem": 1,
   "preco": null,
-  "credito": "Modelo base: Rodrigo Castro (CC-BY)",
   "partes": [
     {
       "id": "base",
