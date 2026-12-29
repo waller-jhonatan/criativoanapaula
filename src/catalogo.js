@@ -6,7 +6,7 @@ import { gerarSTL, lerSTL } from './engine.js';
 const fichas = import.meta.glob('../produtos/*/produto.json', { eager: true, import: 'default' });
 const modelos = import.meta.glob('../produtos/*/*.scad', { query: '?raw', import: 'default' });
 const desenhos = import.meta.glob('../produtos/*/*.svg', { eager: true, query: '?raw', import: 'default' });
-const arquivos = import.meta.glob('../produtos/*/*.{stl,png,jpg,jpeg,webp}', { eager: true, query: '?url', import: 'default' });
+const arquivos = import.meta.glob('../produtos/*/*.{stl,png,jpg,jpeg,webp,mp4}', { eager: true, query: '?url', import: 'default' });
 
 export { config };
 
@@ -26,6 +26,8 @@ export const produtos = Object.entries(fichas)
       // produto "original": o arquivo 3D fica com a loja; o site mostra um desenho no lugar da prévia 3D
       sem3d: ficha.tipo === 'original',
       // vista 360°: uma folha de imagens da peça girando (ver README)
+      // vídeo real do produto: toca na página de detalhes (a primeira foto continua sendo a capa)
+      videoUrl: ficha.video ? arquivos[`${pasta}/${ficha.video}`] : null,
       giroUrl: ficha.giro ? arquivos[`${pasta}/${ficha.giro.arquivo}`] : null,
       // fotos reais do produto (arquivos na própria pasta); a primeira vira a capa
       fotosUrl: (ficha.fotos || (ficha.capa ? [ficha.capa] : [])).map((f) => arquivos[`${pasta}/${f}`]).filter(Boolean),

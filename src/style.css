@@ -370,3 +370,8 @@ label.btn { cursor: pointer; }
 /* foto mostrada inteira (sem cortar), para artes com texto */
 .palco-foto.foto-inteira, .cartao-foto.foto-inteira img.foto-real { object-fit: contain; }
 .cartao-foto.foto-inteira::after { display: none; }
+
+/* vídeo do produto na galeria */
+video.palco-foto { background: #000; position: relative; }
+.mini-video { position: relative; }
+.mini-video b { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 18px; background: rgba(11, 10, 18, 0.35); }

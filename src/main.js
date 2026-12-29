@@ -247,7 +247,9 @@ function paginaDetalhe(produto) {
       <div class="palco palco-g" id="palco"><div class="carregando"><i></i><span>Carregando o modelo 3D…</span></div></div>
       ${produto.fotosUrl.length ? `
       <div class="galeria" role="group" aria-label="Fotos e modelo 3D">
-        ${produto.fotosUrl.map((u, i) => `<button class="mini ${i === 0 ? 'ativo' : ''}" data-foto-url="${h(u)}" aria-label="Foto ${i + 1}"><img src="${h(u)}" alt=""></button>`).join('')}
+        ${produto.videoUrl
+          ? `<button class="mini mini-video ativo" data-foto-url="${h(produto.videoUrl)}" aria-label="Ver o vídeo"><img src="${h(produto.fotosUrl[0])}" alt=""><b>▶</b></button>`
+          : produto.fotosUrl.map((u, i) => `<button class="mini ${i === 0 ? 'ativo' : ''}" data-foto-url="${h(u)}" aria-label="Foto ${i + 1}"><img src="${h(u)}" alt=""></button>`).join('')}
         <button class="mini mini-3d" data-foto-url="" aria-label="${produto.sem3d ? 'Ver o desenho' : 'Ver em 3D'}">${icone.cubo}<span>${produto.giroUrl ? '360°' : produto.sem3d ? 'Cor' : '3D'}</span></button>
       </div>` : ''}
     </section>
@@ -288,16 +290,24 @@ function paginaDetalhe(produto) {
   fotoGrande.className = 'palco-foto' + (produto.fotoInteira ? ' foto-inteira' : '');
   if (produto.fotoFundo) fotoGrande.style.background = produto.fotoFundo;
   fotoGrande.alt = `Foto de ${produto.nome}`;
+  const video = document.createElement('video');
+  video.className = 'palco-foto';
+  Object.assign(video, { muted: true, loop: true, playsInline: true, controls: true, hidden: true, preload: 'metadata' });
+  video.setAttribute('aria-label', `Vídeo de ${produto.nome}`);
   function verFoto(url) {
-    fotoGrande.hidden = !url;
-    if (url) fotoGrande.src = url;
+    const eVideo = !!url && url === produto.videoUrl;
+    video.hidden = !eVideo;
+    if (eVideo) { if (!video.src) { video.poster = produto.fotosUrl[0]; video.src = url; } video.play().catch(() => {}); } else video.pause();
+    fotoGrande.hidden = !url || eVideo;
+    if (url && !eVideo) fotoGrande.src = url;
     palco.classList.toggle('com-foto', !!url);
     app.querySelectorAll('.galeria .mini').forEach((b) => b.classList.toggle('ativo', b.dataset.fotoUrl === url));
   }
   if (produto.fotosUrl.length) {
     palco.after(fotoGrande);
+    if (produto.videoUrl) fotoGrande.after(video);
     palco.parentElement.classList.add('tem-galeria');
-    verFoto(produto.fotosUrl[0]);
+    verFoto(produto.videoUrl || produto.fotosUrl[0]);
     app.querySelector('.galeria').addEventListener('click', (e) => {
       const b = e.target.closest('.mini');
       if (b) verFoto(b.dataset.fotoUrl);

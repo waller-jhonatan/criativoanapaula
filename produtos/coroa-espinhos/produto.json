@@ -7,7 +7,8 @@
   "ordem": 7,
   "preco": null,
   "credito": "Design: Encanto3D (MakerWorld).",
-  "fotos": ["foto-1.jpg", "foto-2.jpg", "foto-3.jpg"],
+  "fotos": ["foto-1.jpg"],
+  "video": "video.mp4",
   "giro": { "arquivo": "giro.webp", "quadros": 24, "colunas": 6, "cor": "cor", "inicio": 0 },
   "ilustracao": { "arquivo": "ilustracao.svg", "cores": { "c1": "cor" } },
   "original": {
