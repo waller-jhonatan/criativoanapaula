@@ -106,7 +106,7 @@ function carregarFotos(raiz = app) {
 function cartao(p) {
   return `
   <article class="cartao" data-tipo="${p.personalizavel ? 'sob-medida' : 'pronto'}" data-busca="${h((p.nome + ' ' + (p.categoria || '') + ' ' + (p.resumo || '')).toLowerCase())}">
-    <div class="cartao-foto ${p.fotosUrl.length ? 'tem-foto' : ''} ${p.fotoInteira ? 'foto-inteira' : ''}" ${p.fotoFundo ? `style="background:${h(p.fotoFundo)}"` : ''} ${p.sem3d ? '' : `data-foto="${h(p.id)}"`}>${p.sem3d && !p.fotosUrl.length ? ilustrar(p, undefined, { mini: false }) : ''}${p.fotosUrl.length ? `<img class="foto-real" src="${h(p.fotosUrl[0])}" alt="Foto de ${h(p.nome)}" loading="lazy">` : ''}${botaoFav(p)}${p.personalizavel ? `<span class="selo">${icone.pincel} Personalizável</span>` : ''}</div>
+    <div class="cartao-foto ${p.fotosUrl.length ? 'tem-foto' : ''} ${p.fotoInteira ? 'foto-inteira' : ''}" ${p.fotoFundo ? `style="background:${h(p.fotoFundo)}"` : ''} ${p.sem3d || p.fotosUrl.length ? '' : `data-foto="${h(p.id)}"`}>${p.sem3d && !p.fotosUrl.length ? ilustrar(p, undefined, { mini: false }) : ''}${p.fotosUrl.length ? `<img class="foto-real" src="${h(p.fotosUrl[0])}" alt="Foto de ${h(p.nome)}" loading="lazy">` : ''}${botaoFav(p)}${p.personalizavel ? `<span class="selo">${icone.pincel} Personalizável</span>` : ''}</div>
     <h3><a href="#/p/${h(p.id)}">${h(p.nome)}</a></h3>
     <p class="preco">${precoTexto(p)}</p>
   </article>`;
