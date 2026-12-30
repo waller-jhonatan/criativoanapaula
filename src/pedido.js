@@ -27,7 +27,8 @@ export function mensagem({ produto, valores, codigo, quantidade, cliente, obs, t
     l.push(produto.personalizavel ? '*Personalização*' : '*Opções*');
     for (const p of produto.parametros) if (ativo(p, valores)) l.push(`• ${p.rotulo}: ${textoValor(p, valores[p.id]) || '—'}`);
   }
-  if (imagem) l.push('• Imagem do desenho: vou enviar aqui na conversa');
+  if (imagem === 'link') l.push('• Imagem do desenho: miniatura no link abaixo');
+  else if (imagem) l.push('• Imagem do desenho: vou enviar aqui na conversa');
   if (tamanho) l.push(`• Tamanho final: ${tamanho}`);
   l.push('');
   if (cliente) l.push(`Cliente: ${cliente}`);

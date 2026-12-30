@@ -416,3 +416,8 @@ video.palco-foto { background: #000; position: relative; }
 .envio-previa b { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.85rem; font-weight: 600; }
 .envio-previa button { width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--sup); color: var(--texto-cor); font-size: 1.1rem; cursor: pointer; }
 .aviso-img { margin: 0; padding: 10px 12px; border-radius: 12px; border: 1px dashed var(--roxo); font-weight: 600; }
+
+.img-pedido { margin: 10px 0 0; display: flex; align-items: center; gap: 12px; }
+.img-pedido img { width: 120px; height: 120px; object-fit: contain; border-radius: 12px; background: #fff; border: 1px solid var(--linha-2); image-rendering: auto; }
+.img-pedido figcaption { font-size: 0.88rem; color: var(--fraco); }
+.img-pedido a { color: var(--roxo-claro); font-weight: 700; }
