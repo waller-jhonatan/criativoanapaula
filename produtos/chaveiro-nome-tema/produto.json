@@ -18,10 +18,10 @@
     { "id": "nome", "tipo": "texto", "rotulo": "Nome", "padrao": "Elena", "max": 20 },
     { "id": "tema", "tipo": "opcao", "rotulo": "Desenho", "padrao": "unicornio",
       "opcoes": [
-        { "valor": "unicornio", "rotulo": "Unicórnio e flores" },
+        { "valor": "unicornio", "rotulo": "Unicórnio" },
         { "valor": "controle", "rotulo": "Videogame" },
         { "valor": "nenhum", "rotulo": "Só o nome" },
-        { "valor": "outro", "rotulo": "Do meu jeito" }
+        { "valor": "outro", "rotulo": "Do meu jeito", "destaque": true, "descricao": "Mande uma imagem ou descreva o desenho que você quer" }
       ] },
     { "id": "descricao", "tipo": "texto", "rotulo": "Como você quer o desenho", "padrao": "", "max": 80, "opcional": true, "vazio": "Vou enviar a imagem na conversa", "quando": { "tema": ["outro"] },
       "ajuda": "Descreva o desenho (ex.: bola de futebol, dinossauro, coração) ou deixe em branco e envie a imagem na conversa do WhatsApp depois de fazer o pedido. A prévia mostra só o nome; o desenho é feito à parte." },

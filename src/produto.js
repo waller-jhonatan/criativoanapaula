@@ -35,7 +35,8 @@ function controle(p, v, amostra) {
   }
   if (p.tipo === 'opcao') {
     return `<div class="campo" data-id="${p.id}"><span class="rotulo">${h(p.rotulo)}</span>
-      <div class="segmentos" role="radiogroup" aria-label="${h(p.rotulo)}">${p.opcoes.map((o) => `
+      <div class="segmentos ${p.opcoes.some((o) => o.destaque) ? 'tem-destaque' : ''}" role="radiogroup" aria-label="${h(p.rotulo)}">${p.opcoes.map((o) => o.destaque ? `
+        <button type="button" role="radio" aria-checked="${o.valor === v}" data-valor="${h(o.valor)}" class="destaque">${icone.pincel}<span><b>${h(o.rotulo)}</b>${o.descricao ? `<small>${h(o.descricao)}</small>` : ''}</span></button>` : `
         <button type="button" role="radio" aria-checked="${o.valor === v}" data-valor="${h(o.valor)}">${h(o.rotulo)}</button>`).join('')}</div>${ajuda}</div>`;
   }
   if (p.tipo === 'booleano') {
