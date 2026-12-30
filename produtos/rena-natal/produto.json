@@ -12,7 +12,7 @@
   "video": "video.mp4",
   "fotoInteira": true,
   "fotoFundo": "#16241A",
-  "giro": { "arquivo": "giro.webp", "quadros": 24, "colunas": 6, "cor": "cor", "inicio": 9 },
+  "giro": { "arquivo": "giro.webp", "quadros": 60, "colunas": 10, "cor": "cor", "inicio": 10 },
   "ilustracao": { "arquivo": "ilustracao.svg", "cores": { "c1": "cor" } },
   "original": {
     "arquivo": "Rena natal.3mf",

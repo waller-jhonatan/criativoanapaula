@@ -11,7 +11,7 @@
   "fotos": ["foto.jpg"],
   "fotoInteira": true,
   "fotoFundo": "#E8E1F7",
-  "giro": { "arquivo": "giro.webp", "quadros": 24, "colunas": 6, "cor": "cor", "inicio": 4 },
+  "giro": { "arquivo": "giro.webp", "quadros": 60, "colunas": 10, "cor": "cor", "inicio": 10 },
   "ilustracao": {
     "arquivo": "ilustracao.svg",
     "cores": { "c1": "cor", "c2": "cor_texto" },

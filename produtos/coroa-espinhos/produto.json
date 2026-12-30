@@ -10,7 +10,7 @@
   "fotos": ["foto-2.jpg"],
   "video": "video.mp4",
   "videoCapa": "foto-1.jpg",
-  "giro": { "arquivo": "giro.webp", "quadros": 24, "colunas": 6, "cor": "cor", "inicio": 0 },
+  "giro": { "arquivo": "giro.webp", "quadros": 60, "colunas": 10, "cor": "cor", "inicio": 0 },
   "ilustracao": { "arquivo": "ilustracao.svg", "cores": { "c1": "cor" } },
   "original": {
     "arquivo": "coroa jesus.3mf",
