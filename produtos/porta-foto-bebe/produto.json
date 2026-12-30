@@ -11,7 +11,7 @@
   "ilustracao": {
     "arquivo": "ilustracao.svg",
     "cores": { "c1": "cor", "c2": "cor_enfeites" },
-    "texto": { "param": "nome", "fonte": "fonte", "max": 20, "largura": 96, "y": 160 }
+    "texto": { "param": "nome", "fonte": "fonte", "max": 22, "largura": 84, "y": 197 }
   },
   "original": {
     "arquivo": "porta foto bebe.3mf",
@@ -32,6 +32,6 @@
     { "id": "nome", "tipo": "texto", "rotulo": "Nome", "padrao": "Ana", "max": 14 },
     { "id": "fonte", "tipo": "fonte", "rotulo": "Estilo da letra", "padrao": "Lilita One" },
     { "id": "cor", "tipo": "cor", "rotulo": "Cor da moldura", "padrao": "branco" },
-    { "id": "cor_enfeites", "tipo": "cor", "rotulo": "Cor do nome e dos enfeites", "padrao": "vermelho" }
+    { "id": "cor_enfeites", "tipo": "cor", "rotulo": "Cor do nome e dos enfeites", "padrao": "verde" }
   ]
 }

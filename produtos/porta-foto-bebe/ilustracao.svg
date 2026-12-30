@@ -1,11 +1,74 @@
-<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" stroke="var(--traco)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
-  <path fill="none" d="M38 52 C34 84 44 96 40 120 M164 44 C170 76 158 90 162 116"/>
-  <ellipse cx="38" cy="34" rx="15" ry="18" fill="var(--c2)"/>
-  <ellipse cx="164" cy="26" rx="15" ry="18" fill="var(--c2)"/>
-  <rect x="46" y="34" width="108" height="140" rx="12" fill="var(--c1)"/>
-  <rect x="60" y="48" width="80" height="84" rx="6" fill="var(--tela-il)"/>
-  <circle cx="88" cy="80" r="9" fill="var(--sup-il)" stroke="none"/>
-  <path d="M60 124 l24 -26 l18 18 l12 -10 l26 24 v2 h-80z" fill="var(--sup-il)" stroke="none"/>
-  <path fill="var(--c2)" d="M24 176 c-8 0 -12 -6 -10 -12 c-4 -8 4 -16 12 -12 c4 -8 18 -8 20 2 c10 0 12 14 2 18 c-2 4 -8 6 -12 4z"/>
-  <text x="100" y="{{y}}" text-anchor="middle" font-size="{{tam}}" fill="var(--c2)" stroke="var(--traco)" stroke-width="0.6" style="font-family:var(--fonte);font-weight:var(--peso)">{{texto}}</text>
+<svg viewBox="0 0 208 240" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <filter id="pf-rel" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0.6" dy="1.4" stdDeviation="0.9" flood-color="#150c30" flood-opacity="0.38"/></filter>
+    <filter id="pf-alto" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="1" dy="3" stdDeviation="2" flood-color="#150c30" flood-opacity="0.42"/></filter>
+    <linearGradient id="pf-luz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.34"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.16"/></linearGradient>
+    <radialGradient id="pf-bola" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.22"/></radialGradient>
+    <path id="pf-folha" d="M0 9 C-3 9 -10 5 -10 -2 C-10 -7 -6 -10 -2 -9 C-1 -9 0 -8 0 -7 C0 -8 1 -9 2 -9 C6 -10 10 -7 10 -2 C10 5 3 9 0 9Z M-10 -1 L-5 -1.6 L-9.4 2.6Z M10 -1 L5 -1.6 L9.4 2.6Z M-7.4 6 L-3.4 2.6 L-4.6 7.6Z M7.4 6 L3.4 2.6 L4.6 7.6Z" fill-rule="evenodd"/>
+    <g id="pf-nuvem"><circle cx="-8" cy="1" r="5"/><circle cx="-2" cy="-3" r="6"/><circle cx="5" cy="-2" r="5.4"/><circle cx="10" cy="2" r="4.2"/><rect x="-12" y="1" width="26" height="6" rx="3"/></g>
+    <g id="pf-balao">
+      <path d="M-5 20 L5 20 L4 27 L-4 27Z" fill="#a8734c"/>
+      <path d="M-9 12 L-4 20 M9 12 L4 20" stroke="#a8734c" stroke-width="0.9" fill="none"/>
+      <path d="M0 -20 C13 -20 17 -9 17 -2 C17 7 8 14 4 18 L-4 18 C-8 14 -17 7 -17 -2 C-17 -9 -13 -20 0 -20Z" fill="var(--c2)"/>
+      <path d="M-9 -17 C-14 -8 -12 6 -4 18 L-1.5 18 C-7 6 -8 -8 -4 -19.4Z M9 -17 C14 -8 12 6 4 18 L1.5 18 C7 6 8 -8 4 -19.4Z" fill="#fff" opacity="0.9"/>
+      <path d="M0 -20 C13 -20 17 -9 17 -2 C17 7 8 14 4 18 L-4 18 C-8 14 -17 7 -17 -2 C-17 -9 -13 -20 0 -20Z" fill="url(#pf-bola)"/>
+    </g>
+  </defs>
+
+  <!-- moldura -->
+  <g filter="url(#pf-alto)">
+    <path fill="var(--c1)" fill-rule="evenodd" d="M44 30 H164 A14 14 0 0 1 178 44 V206 A14 14 0 0 1 164 220 H44 A14 14 0 0 1 30 206 V44 A14 14 0 0 1 44 30Z M60 62 V174 H148 V62Z"/>
+    <path fill="url(#pf-luz)" fill-rule="evenodd" d="M44 30 H164 A14 14 0 0 1 178 44 V206 A14 14 0 0 1 164 220 H44 A14 14 0 0 1 30 206 V44 A14 14 0 0 1 44 30Z M60 62 V174 H148 V62Z"/>
+  </g>
+  <rect x="60" y="62" width="88" height="112" fill="var(--tela-il)"/>
+  <path d="M60 174 V62 H148" fill="none" stroke="#150c30" stroke-opacity="0.3" stroke-width="3"/>
+  <path d="M60 174 H148 V62" fill="none" stroke="#fff" stroke-opacity="0.5" stroke-width="1.4"/>
+  <circle cx="92" cy="100" r="9" fill="var(--sup-il)"/>
+  <path d="M60 160 l26 -30 l20 20 l14 -12 l28 28 v8 h-88z" fill="var(--sup-il)"/>
+
+  <!-- nuvens -->
+  <g filter="url(#pf-alto)" fill="var(--c1)">
+    <use xlink:href="#pf-nuvem" href="#pf-nuvem" transform="translate(74 44)"/>
+    <use xlink:href="#pf-nuvem" href="#pf-nuvem" transform="translate(138 42)"/>
+  </g>
+  <g fill="#150c30" opacity="0.13">
+    <rect x="62" y="47" width="26" height="4.4" rx="2.2"/><rect x="126" y="45" width="26" height="4.4" rx="2.2"/>
+  </g>
+  <g fill="#fff" opacity="0.6">
+    <circle cx="71" cy="39.5" r="3.2"/><circle cx="135" cy="37.5" r="3.2"/>
+  </g>
+
+  <!-- balões -->
+  <g filter="url(#pf-rel)">
+    <use xlink:href="#pf-balao" href="#pf-balao" transform="translate(162 38)"/>
+    <use xlink:href="#pf-balao" href="#pf-balao" transform="translate(180 60) scale(0.8)"/>
+  </g>
+
+  <!-- folhas -->
+  <g filter="url(#pf-rel)" fill="var(--c2)">
+    <use xlink:href="#pf-folha" href="#pf-folha" transform="translate(45 82) rotate(-18) scale(0.95)"/>
+    <use xlink:href="#pf-folha" href="#pf-folha" transform="translate(46 114) rotate(24) scale(0.72)"/>
+    <use xlink:href="#pf-folha" href="#pf-folha" transform="translate(45 146) rotate(-30) scale(0.85)"/>
+    <use xlink:href="#pf-folha" href="#pf-folha" transform="translate(163 118) rotate(16) scale(0.92)"/>
+    <use xlink:href="#pf-folha" href="#pf-folha" transform="translate(164 150) rotate(-20) scale(0.7)"/>
+  </g>
+
+  <!-- nome -->
+  <text x="128" y="{{y}}" text-anchor="middle" font-size="{{tam}}" fill="var(--c2)" filter="url(#pf-rel)" style="font-family:var(--fonte);font-weight:var(--peso)">{{texto}}</text>
+
+  <!-- triceratops -->
+  <g filter="url(#pf-alto)">
+    <g fill="var(--c2)">
+      <ellipse cx="50" cy="212" rx="15" ry="13"/>
+      <ellipse cx="39" cy="224" rx="7" ry="5.5"/><ellipse cx="61" cy="224" rx="7" ry="5.5"/>
+      <circle cx="50" cy="181" r="15"/>
+      <circle cx="35" cy="176" r="5"/><circle cx="38" cy="168" r="5"/><circle cx="45" cy="164" r="5"/><circle cx="55" cy="164" r="5"/><circle cx="62" cy="168" r="5"/><circle cx="65" cy="176" r="5"/><circle cx="34" cy="185" r="5"/><circle cx="66" cy="185" r="5"/>
+    </g>
+    <path d="M32 186 a18 16 0 0 1 36 0" fill="#150c30" opacity="0.14"/>
+    <ellipse cx="50" cy="192" rx="13.5" ry="12" fill="var(--c2)"/>
+    <ellipse cx="50" cy="192" rx="13.5" ry="12" fill="url(#pf-bola)"/>
+    <ellipse cx="50" cy="212" rx="15" ry="13" fill="url(#pf-bola)" opacity="0.6"/>
+    <path d="M41 186 L38.5 175 L46 184Z M59 186 L61.5 175 L54 184Z M47 198 L50 191 L53 198Z" fill="#fff"/>
+    <circle cx="43.5" cy="192" r="1.7" fill="#1b1430"/><circle cx="56.5" cy="192" r="1.7" fill="#1b1430"/>
+  </g>
 </svg>
