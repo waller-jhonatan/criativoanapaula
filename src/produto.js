@@ -18,7 +18,12 @@ function controle(p, v, amostra) {
   if (p.tipo === 'texto') {
     return `<div class="campo" data-id="${p.id}">
       <label for="${id}">${h(p.rotulo)} <span class="contador">${String(v).length}/${p.max}</span></label>
-      <input class="entrada entrada-g" id="${id}" type="text" maxlength="${p.max}" value="${h(v)}" spellcheck="false" autocomplete="off">${ajuda}</div>`;
+      <input class="entrada entrada-g" id="${id}" type="text" maxlength="${p.max}" value="${h(v)}" spellcheck="false" autocomplete="off">${p.imagem ? `
+      <div class="envio-imagem">
+        <input type="file" accept="image/*" hidden>
+        <button type="button" class="btn btn-fantasma" data-imagem>📎 Enviar uma imagem</button>
+        <span class="envio-previa" hidden><img alt=""><b></b><button type="button" data-tirar aria-label="Tirar a imagem">×</button></span>
+      </div>` : ''}${ajuda}</div>`;
   }
   if (p.tipo === 'fonte') {
     return `<div class="campo" data-id="${p.id}"><span class="rotulo">${h(p.rotulo)}</span>
@@ -32,6 +37,12 @@ function controle(p, v, amostra) {
     return `<div class="campo" data-id="${p.id}">
       <label for="${id}">${h(p.rotulo)} <output>${h(textoValor(p, v))}</output></label>
       <input id="${id}" type="range" min="${p.min}" max="${p.max}" step="${p.passo || 1}" value="${v}" style="--p:${((v - p.min) / (p.max - p.min)) * 100}%">${ajuda}</div>`;
+  }
+  if (p.tipo === 'opcao' && p.estilo === 'grade') {
+    return `<div class="campo" data-id="${p.id}"><span class="rotulo">${h(p.rotulo)}</span>
+      <div class="grade-opcoes" role="radiogroup" aria-label="${h(p.rotulo)}">${p.opcoes.map((o) => o.destaque ? `
+        <button type="button" role="radio" aria-checked="${o.valor === v}" data-valor="${h(o.valor)}" class="destaque">${icone.pincel}<span><b>${h(o.rotulo)}</b>${o.descricao ? `<small>${h(o.descricao)}</small>` : ''}</span></button>` : `
+        <button type="button" role="radio" aria-checked="${o.valor === v}" data-valor="${h(o.valor)}"><i aria-hidden="true">${h(o.icone || '')}</i><span>${h(o.rotulo)}</span></button>`).join('')}</div>${ajuda}</div>`;
   }
   if (p.tipo === 'opcao') {
     return `<div class="campo" data-id="${p.id}"><span class="rotulo">${h(p.rotulo)}</span>
@@ -144,6 +155,8 @@ export function paginaProduto(app, produto, consulta) {
         <span class="sobre">Pedido <b id="cod"></b></span>
         <h2>Agora é só enviar a mensagem</h2>
         <p>O WhatsApp abriu com o pedido escrito e o link do seu modelo 3D. Toque em enviar por lá para concluir.</p>
+        <button type="button" class="btn btn-whats btn-cheio" id="anexar-img" hidden>Enviar a imagem do desenho na conversa</button>
+        <p class="aviso-img" id="aviso-img" hidden>Falta só a imagem: na conversa do WhatsApp, toque no clipe 📎 e envie a imagem do desenho.</p>
         <button type="button" class="btn btn-escuro btn-cheio" id="anexar" hidden>Anexar o arquivo 3D na conversa</button>
         <a class="btn btn-fantasma btn-cheio" id="reabrir" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a>
         <button class="btn btn-texto btn-cheio" value="fechar">Voltar para a peça</button>
@@ -249,7 +262,7 @@ export function paginaProduto(app, produto, consulta) {
     if (produto.sem3d) {
       if (p.tipo === 'texto') {
         campo.querySelector('.contador').textContent = `${String(v).length}/${p.max}`;
-        app.querySelectorAll('.fonte-amostra').forEach((a) => (a.textContent = v.trim() || 'Abc'));
+        if (p === campoTexto) app.querySelectorAll('.fonte-amostra').forEach((a) => (a.textContent = v.trim() || 'Abc'));
       }
       gerar(id);
       return;
@@ -263,7 +276,8 @@ export function paginaProduto(app, produto, consulta) {
     }
     if (p.tipo === 'texto') {
       campo.querySelector('.contador').textContent = `${String(v).length}/${p.max}`;
-      app.querySelectorAll('.fonte-amostra').forEach((a) => (a.textContent = v.trim() || 'Abc'));
+      if (p === campoTexto) app.querySelectorAll('.fonte-amostra').forEach((a) => (a.textContent = v.trim() || 'Abc'));
+      if (p.opcional) return; // texto que não entra na peça
       if (!v.trim()) return; // espera o cliente digitar algo
     }
     clearTimeout(temporizador);
@@ -274,6 +288,7 @@ export function paginaProduto(app, produto, consulta) {
     const campo = e.target.closest('.campo');
     if (!campo) return;
     const t = e.target;
+    if (t.type === 'file') return;
     if (t.type === 'range') t.style.setProperty('--p', `${((t.value - t.min) / (t.max - t.min)) * 100}%`);
     if (t.type === 'text') {
       const limpo = limparTexto(t.value, +t.maxLength);
@@ -287,6 +302,26 @@ export function paginaProduto(app, produto, consulta) {
   });
   $('#controles').addEventListener('submit', (e) => e.preventDefault());
 
+  /* ---------- imagem do cliente (segue pela conversa; o site não guarda arquivos) ---------- */
+  let imagemCliente = null;
+  const campoImagem = produto.parametros.find((p) => p.imagem);
+  const imagemAtiva = () => (imagemCliente && campoImagem && ativo(campoImagem, valores) ? imagemCliente : null);
+  const envio = app.querySelector('.envio-imagem');
+  if (envio) {
+    const entrada = envio.querySelector('input'), previa = envio.querySelector('.envio-previa'), botao = envio.querySelector('[data-imagem]');
+    const mostrarImagem = () => {
+      if (previa.querySelector('img').src) URL.revokeObjectURL(previa.querySelector('img').src);
+      previa.hidden = !imagemCliente;
+      botao.textContent = imagemCliente ? '📎 Trocar a imagem' : '📎 Enviar uma imagem';
+      if (!imagemCliente) { previa.querySelector('img').removeAttribute('src'); return; }
+      previa.querySelector('img').src = URL.createObjectURL(imagemCliente);
+      previa.querySelector('b').textContent = imagemCliente.name;
+    };
+    botao.addEventListener('click', () => entrada.click());
+    entrada.addEventListener('change', () => { const f = entrada.files[0]; if (f && f.type.startsWith('image/')) { imagemCliente = f; mostrarImagem(); } });
+    previa.querySelector('[data-tirar]').addEventListener('click', () => { imagemCliente = null; entrada.value = ''; mostrarImagem(); });
+  }
+
   /* ---------- pedido ---------- */
   const folha = $('#folha');
   const textoObrigatorio = () => produto.parametros.find((p) => p.tipo === 'texto' && !p.opcional && ativo(p, valores) && !String(valores[p.id]).trim());
@@ -297,6 +332,7 @@ export function paginaProduto(app, produto, consulta) {
     if (vazio) { const el = $(`#c-${vazio.id}`); el.focus(); el.classList.add('tremer'); setTimeout(() => el.classList.remove('tremer'), 500); return; }
     $('#resumo').innerHTML = `<li><span>Produto</span><b>${h(produto.nome)}</b></li>` +
       produto.parametros.filter((p) => ativo(p, valores)).map((p) => `<li><span>${h(p.rotulo)}</span><b>${p.tipo === 'cor' ? `<i class="bolinha" style="--cor:${filamento(valores[p.id]).hex}"></i>` : ''}${h(textoValor(p, valores[p.id]))}</b></li>`).join('') +
+      (imagemAtiva() ? `<li><span>Imagem do desenho</span><b>${h(imagemAtiva().name)}</b></li>` : '') +
       (tamanhoTexto ? `<li><span>Tamanho final</span><b>${tamanhoTexto}</b></li>` : '');
     $('#passo-1').hidden = false;
     $('#passo-2').hidden = true;
@@ -314,6 +350,7 @@ export function paginaProduto(app, produto, consulta) {
     const link = linkDoPedido(produto, valores, { pedido: codigo, qtd: quantidade });
     const texto = mensagem({
       produto, valores, codigo, quantidade, link,
+      imagem: !!imagemAtiva(),
       cliente: $('#cliente').value.trim(), obs: $('#obs').value.trim(), tamanho: tamanhoTexto,
     });
     const url = urlWhatsApp(texto);
@@ -323,6 +360,12 @@ export function paginaProduto(app, produto, consulta) {
     $('#passo-1').hidden = true;
     $('#passo-2').hidden = false;
 
+    // Imagem do desenho: vai pela conversa (o link do WhatsApp só leva texto)
+    const img = imagemAtiva();
+    const podeImg = !!(img && navigator.canShare && navigator.canShare({ files: [img] }));
+    $('#anexar-img').hidden = !podeImg;
+    $('#aviso-img').hidden = !img || podeImg;
+
     // Arquivo 3D para anexar na conversa (celulares com compartilhamento de arquivos)
     arquivo = null;
     $('#anexar').hidden = true;
@@ -331,6 +374,9 @@ export function paginaProduto(app, produto, consulta) {
       const f = new File([bytes], nomeArquivo(produto, valores, codigo, '3mf'), { type: TIPO_3MF });
       if (navigator.canShare({ files: [f] })) { arquivo = f; $('#anexar').hidden = false; }
     }
+  });
+  $('#anexar-img').addEventListener('click', async () => {
+    try { await navigator.share({ files: [imagemAtiva()], title: 'Imagem do desenho' }); } catch {}
   });
   $('#anexar').addEventListener('click', async () => {
     try { await navigator.share({ files: [arquivo], title: arquivo.name }); } catch {}

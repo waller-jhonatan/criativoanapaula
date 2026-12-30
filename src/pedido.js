@@ -16,7 +16,7 @@ export function linkDoPedido(produto, valores, extra = {}) {
   return `${location.origin}${location.pathname}#/p/${produto.id}/personalizar?${q}`;
 }
 
-export function mensagem({ produto, valores, codigo, quantidade, cliente, obs, tamanho, link }) {
+export function mensagem({ produto, valores, codigo, quantidade, cliente, obs, tamanho, link, imagem }) {
   const l = [];
   l.push(`*Novo pedido · ${config.nome}*`);
   l.push(`Pedido: *${codigo}*`);
@@ -27,6 +27,7 @@ export function mensagem({ produto, valores, codigo, quantidade, cliente, obs, t
     l.push(produto.personalizavel ? '*Personalização*' : '*Opções*');
     for (const p of produto.parametros) if (ativo(p, valores)) l.push(`• ${p.rotulo}: ${textoValor(p, valores[p.id]) || '—'}`);
   }
+  if (imagem) l.push('• Imagem do desenho: vou enviar aqui na conversa');
   if (tamanho) l.push(`• Tamanho final: ${tamanho}`);
   l.push('');
   if (cliente) l.push(`Cliente: ${cliente}`);

@@ -192,3 +192,5 @@ um dos valores listados.
 > Estes modelos são de outros designers (o crédito aparece na página do produto). Vender as peças
 > depende da licença de cada um; por isso os arquivos ficam fora do site.
 
+
+- Campo `opcao` com `"estilo": "grade"` mostra as opções como quadradinhos com `icone` (emoji). Campo `texto` com `"imagem": true` ganha o botão "Enviar uma imagem": a imagem não é guardada pelo site, segue pela conversa do WhatsApp.

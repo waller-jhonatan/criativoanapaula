@@ -1,32 +1,142 @@
 {
   "nome": "Chaveiro de nome com desenho",
-  "resumo": "O nome em relevo com unicórnio, videogame ou o desenho que você quiser.",
-  "descricao": "Chaveiro em duas cores com o nome em relevo e um desenho na ponta: unicórnio com flores, controle de videogame ou o desenho que você pedir (mande a imagem ou descreva). O contorno acompanha o nome, então cada peça sai única. Bom para mochila, lancheira, chave de casa e lembrancinha de festa.",
+  "resumo": "O nome em relevo com um desenho pronto ou o desenho que você quiser.",
+  "descricao": "Chaveiro em duas cores com o nome em relevo e um desenho na ponta: escolha um dos desenhos prontos (unicórnio, videogame, coração, estrela, bola e outros) ou peça do seu jeito, mandando uma imagem ou descrevendo. O contorno acompanha o nome, então cada peça sai única. Bom para mochila, lancheira, chave de casa e lembrancinha de festa.",
   "categoria": "Acessórios",
   "tipo": "parametrico",
   "modelo": "modelo.scad",
   "ordem": 3.5,
   "preco": null,
   "tamanho": "De 6 a 12 cm, conforme o nome",
-  "fotos": ["foto-1.jpg"],
-  "vitrine": { "mostra": true },
+  "fotos": [
+    "foto-1.jpg"
+  ],
+  "vitrine": {
+    "mostra": true
+  },
   "partes": [
-    { "id": "base", "rotulo": "Base", "cor": "cor_base" },
-    { "id": "letters", "rotulo": "Nome e desenho", "cor": "cor_letras" }
+    {
+      "id": "base",
+      "rotulo": "Base",
+      "cor": "cor_base"
+    },
+    {
+      "id": "letters",
+      "rotulo": "Nome e desenho",
+      "cor": "cor_letras"
+    }
   ],
   "parametros": [
-    { "id": "nome", "tipo": "texto", "rotulo": "Nome", "padrao": "Elena", "max": 20 },
-    { "id": "tema", "tipo": "opcao", "rotulo": "Desenho", "padrao": "unicornio",
+    {
+      "id": "nome",
+      "tipo": "texto",
+      "rotulo": "Nome",
+      "padrao": "Elena",
+      "max": 20
+    },
+    {
+      "id": "tema",
+      "tipo": "opcao",
+      "rotulo": "Desenho",
+      "padrao": "unicornio",
       "opcoes": [
-        { "valor": "unicornio", "rotulo": "Unicórnio" },
-        { "valor": "controle", "rotulo": "Videogame" },
-        { "valor": "nenhum", "rotulo": "Só o nome" },
-        { "valor": "outro", "rotulo": "Do meu jeito", "destaque": true, "descricao": "Mande uma imagem ou descreva o desenho que você quer" }
-      ] },
-    { "id": "descricao", "tipo": "texto", "rotulo": "Como você quer o desenho", "padrao": "", "max": 80, "opcional": true, "vazio": "Vou enviar a imagem na conversa", "quando": { "tema": ["outro"] },
-      "ajuda": "Descreva o desenho (ex.: bola de futebol, dinossauro, coração) ou deixe em branco e envie a imagem na conversa do WhatsApp depois de fazer o pedido. A prévia mostra só o nome; o desenho é feito à parte." },
-    { "id": "fonte", "tipo": "fonte", "rotulo": "Estilo da letra", "padrao": "Lilita One" },
-    { "id": "cor_base", "tipo": "cor", "rotulo": "Cor da base", "padrao": "roxo" },
-    { "id": "cor_letras", "tipo": "cor", "rotulo": "Cor do nome e do desenho", "padrao": "branco" }
+        {
+          "valor": "unicornio",
+          "rotulo": "Unicórnio",
+          "icone": "🦄"
+        },
+        {
+          "valor": "controle",
+          "rotulo": "Videogame",
+          "icone": "🎮"
+        },
+        {
+          "valor": "coracao",
+          "rotulo": "Coração",
+          "icone": "❤️"
+        },
+        {
+          "valor": "estrela",
+          "rotulo": "Estrela",
+          "icone": "⭐"
+        },
+        {
+          "valor": "bola",
+          "rotulo": "Bola",
+          "icone": "⚽"
+        },
+        {
+          "valor": "coroa",
+          "rotulo": "Coroa",
+          "icone": "👑"
+        },
+        {
+          "valor": "pata",
+          "rotulo": "Patinha",
+          "icone": "🐾"
+        },
+        {
+          "valor": "raio",
+          "rotulo": "Raio",
+          "icone": "⚡"
+        },
+        {
+          "valor": "lua",
+          "rotulo": "Lua",
+          "icone": "🌙"
+        },
+        {
+          "valor": "flor",
+          "rotulo": "Flor",
+          "icone": "🌸"
+        },
+        {
+          "valor": "nenhum",
+          "rotulo": "Só o nome",
+          "icone": "Aa"
+        },
+        {
+          "valor": "outro",
+          "rotulo": "Do meu jeito",
+          "destaque": true,
+          "descricao": "Mande uma imagem ou descreva o desenho que você quer"
+        }
+      ],
+      "estilo": "grade"
+    },
+    {
+      "id": "descricao",
+      "tipo": "texto",
+      "rotulo": "Como você quer o desenho",
+      "padrao": "",
+      "max": 80,
+      "opcional": true,
+      "vazio": "Vou enviar a imagem na conversa",
+      "quando": {
+        "tema": [
+          "outro"
+        ]
+      },
+      "ajuda": "Descreva o desenho (ex.: dinossauro, carrinho, bailarina) ou envie uma imagem do seu aparelho. A prévia mostra só o nome; o desenho é feito à parte.",
+      "imagem": true
+    },
+    {
+      "id": "fonte",
+      "tipo": "fonte",
+      "rotulo": "Estilo da letra",
+      "padrao": "Lilita One"
+    },
+    {
+      "id": "cor_base",
+      "tipo": "cor",
+      "rotulo": "Cor da base",
+      "padrao": "roxo"
+    },
+    {
+      "id": "cor_letras",
+      "tipo": "cor",
+      "rotulo": "Cor do nome e do desenho",
+      "padrao": "branco"
+    }
   ]
 }

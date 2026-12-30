@@ -130,6 +130,12 @@ export class Viewer {
       mesh.castShadow = mesh.receiveShadow = true;
       this.grupo.add(mesh);
     }
+    // marca do que está na tela (cores + forma), para conferir que a prévia acompanha as opções
+    this.el.dataset.peca = partes.map((p) => {
+      let soma = 0;
+      for (let i = 0; i < p.posicoes.length; i += 7) soma = (soma * 31 + Math.round(p.posicoes[i] * 100)) | 0;
+      return `${p.cor}:${p.posicoes.length}:${soma}`;
+    }).join('|');
     const tam = caixa.getSize(new THREE.Vector3());
     const centro = caixa.getCenter(new THREE.Vector3());
     // Z-up (impressão) -> Y-up (tela), centralizado e apoiado na mesa
@@ -157,6 +163,8 @@ export class Viewer {
 
   colorir(indice, cor) {
     this.grupo.children[indice]?.material.color.set(cor);
+    const m = (this.el.dataset.peca || '').split('|');
+    if (m[indice]) { m[indice] = cor + m[indice].slice(m[indice].indexOf(':')); this.el.dataset.peca = m.join('|'); }
     if (!this.controls.enabled) this.renderer.render(this.scene, this.camera);
   }
 
