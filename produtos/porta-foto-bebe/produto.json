@@ -27,6 +27,7 @@
       "renomear": [["Jose_Henrique_Bold_espelhado.stl", "Nome - {texto}"]]
     }]
   },
+  "fotos": ["foto-1.jpg", "foto-2.jpg", "foto-3.jpg"],
   "parametros": [
     { "id": "nome", "tipo": "texto", "rotulo": "Nome", "padrao": "Ana", "max": 14 },
     { "id": "fonte", "tipo": "fonte", "rotulo": "Estilo da letra", "padrao": "Lilita One" },
