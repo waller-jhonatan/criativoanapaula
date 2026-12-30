@@ -63,7 +63,8 @@ export function ilustrar(produto, valores = valoresPadrao(produto), { quadro, mi
     // o desenho entra como detalhe quando há um texto para mostrar (ex.: gravação da plaquinha)
     const p = il?.texto && produto.parametros.find((x) => x.id === il.texto.param);
     const temTexto = p && ((ativo(p, valores) && String(valores[p.id]).trim()) || Object.keys(il.texto.vazio || {}).some((k) => Object.values(valores).includes(k)));
-    if (g.texto) {
+    if (g.mascaras) {
+      if (!g.texto) return `<div class="giro giro-2" data-quadros="${g.quadros}" data-colunas="${g.colunas}" data-quadro="${q}" style="--folha:url('${produto.giroUrl}');--m1:url('${produto.giroM1Url}');--m2:url('${produto.giroM2Url}');--c1:${filamento(valores[g.cor]).hex};--c2:${filamento(valores[g.cor2]).hex};--cols:${g.colunas};--lins:${linhas};--qx:${q % g.colunas};--qy:${Math.floor(q / g.colunas)}"><i></i></div>`;
       // o nome acompanha o giro: o navegador deforma o texto para os cantos de cada quadro (giro.js)
       const f = fonte(valores[g.texto.fonte]);
       const texto = String(valores[g.texto.param] ?? '').trim();

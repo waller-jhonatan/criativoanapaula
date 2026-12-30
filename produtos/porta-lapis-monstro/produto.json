@@ -1,0 +1,25 @@
+{
+  "nome": "Porta-lápis monstrinho",
+  "resumo": "Monstrinho de boca aberta que guarda lápis e canetas, com olhos que se mexem.",
+  "descricao": "Porta-lápis em forma de monstrinho: a boca aberta guarda lápis, canetas e pincéis, e os olhos são soltos e giram. Tem cerca de 16 cm de altura. Olhos, dentes, garras e barriga são brancos; você escolhe a cor do corpo e a das placas das costas. Bom para mesa de estudo, quarto de criança e presente.",
+  "categoria": "Organização",
+  "tipo": "original",
+  "ordem": 5.5,
+  "preco": null,
+  "tamanho": "Cerca de 16 cm de altura",
+  "credito": "Design: 游隼工作室 (MakerWorld).",
+  "fotos": ["foto-1.jpg", "foto-2.jpg"],
+  "giro": { "arquivo": "giro.webp", "mascaras": ["giro-c1.webp", "giro-c2.webp"], "quadros": 60, "colunas": 10, "cor": "cor", "cor2": "cor_placas", "inicio": 53 },
+  "original": {
+    "arquivo": "Porta lapis mosntro.3mf",
+    "titulo": "USf971754a5d8df7",
+    "cores": [
+      { "param": "cor", "filamento": 1 },
+      { "param": "cor_placas", "filamento": 3 }
+    ]
+  },
+  "parametros": [
+    { "id": "cor", "tipo": "cor", "rotulo": "Cor do corpo", "padrao": "preto" },
+    { "id": "cor_placas", "tipo": "cor", "rotulo": "Cor das placas das costas", "padrao": "celeste" }
+  ]
+}
