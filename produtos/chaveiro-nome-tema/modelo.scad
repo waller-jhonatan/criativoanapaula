@@ -1,5 +1,5 @@
 /* Chaveiro de nome com desenho — o contorno acompanha o nome e o desenho. */
-nome  = "Helena";
+nome  = "Elena";
 fonte = "Lilita One";
 tema  = "unicornio";   // unicornio | controle | nenhum
 part  = "all";

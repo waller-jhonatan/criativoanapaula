@@ -13,7 +13,7 @@
     { "id": "letters", "rotulo": "Nome e desenho", "cor": "cor_letras" }
   ],
   "parametros": [
-    { "id": "nome", "tipo": "texto", "rotulo": "Nome", "padrao": "Helena", "max": 14 },
+    { "id": "nome", "tipo": "texto", "rotulo": "Nome", "padrao": "Elena", "max": 20 },
     { "id": "tema", "tipo": "opcao", "rotulo": "Desenho", "padrao": "unicornio",
       "opcoes": [
         { "valor": "unicornio", "rotulo": "Unicórnio e flores" },
