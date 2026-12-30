@@ -8,6 +8,7 @@
   "preco": null,
   "tamanho": "Para foto 10 × 15 cm",
   "credito": "Design: DyNimpresion3D (MakerWorld).",
+  "giro": { "arquivo": "giro.webp", "mascaras": ["giro-c1.webp", "giro-c2.webp"], "quadros": 60, "colunas": 10, "cor": "cor", "cor2": "cor_enfeites", "inicio": 0, "texto": { "param": "nome", "fonte": "fonte" } },
   "ilustracao": {
     "arquivo": "ilustracao.svg",
     "cores": { "c1": "cor", "c2": "cor_enfeites" },

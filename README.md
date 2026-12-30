@@ -173,6 +173,8 @@ recebe de volta o mesmo projeto com apenas:
 Placas, posições, suportes e configurações de impressão não são tocados. As miniaturas das placas
 dentro do arquivo continuam com as cores antigas até o projeto ser fatiado de novo.
 
+A vista 360° também aceita duas cores e um nome que acompanha o giro (porta-retrato): `"mascaras"` são duas folhas que marcam o que recebe cada cor (`"cor"` e `"cor2"`), e `giro.json` guarda, quadro a quadro, os quatro cantos onde o texto de `"texto"` é desenhado. Mais quadros deixam o giro mais lento e suave.
+
 `"video": "video.mp4"` toca um vídeo do produto na página de detalhes, no lugar das fotos (a primeira foto continua sendo a capa do cartão). `"videoCapa"` é a imagem parada do vídeo (miniatura); sem ela, usa a primeira foto.
 
 `"fotoInteira": true` mostra a foto inteira, sem cortar (para artes com texto); `"fotoFundo"` é a cor que preenche as laterais.

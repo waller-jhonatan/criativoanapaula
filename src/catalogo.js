@@ -5,6 +5,7 @@ import { gerarSTL, lerSTL } from './engine.js';
 
 const fichas = import.meta.glob('../produtos/*/produto.json', { eager: true, import: 'default' });
 const modelos = import.meta.glob('../produtos/*/*.scad', { query: '?raw', import: 'default' });
+const giros = import.meta.glob('../produtos/*/giro.json', { eager: true, import: 'default' });
 const desenhos = import.meta.glob('../produtos/*/*.svg', { eager: true, query: '?raw', import: 'default' });
 const arquivos = import.meta.glob('../produtos/*/*.{stl,png,jpg,jpeg,webp,mp4}', { eager: true, query: '?url', import: 'default' });
 
@@ -29,6 +30,9 @@ export const produtos = Object.entries(fichas)
       // vídeo real do produto: toca na página de detalhes (a primeira foto continua sendo a capa)
       videoUrl: ficha.video ? arquivos[`${pasta}/${ficha.video}`] : null,
       videoCapaUrl: (ficha.videoCapa && arquivos[`${pasta}/${ficha.videoCapa}`]) || null,
+      giroM1Url: (ficha.giro?.mascaras && arquivos[`${pasta}/${ficha.giro.mascaras[0]}`]) || null,
+      giroM2Url: (ficha.giro?.mascaras && arquivos[`${pasta}/${ficha.giro.mascaras[1]}`]) || null,
+      giroDados: giros[`${pasta}/giro.json`] || null,
       giroUrl: ficha.giro ? arquivos[`${pasta}/${ficha.giro.arquivo}`] : null,
       // fotos reais do produto (arquivos na própria pasta); a primeira vira a capa
       fotosUrl: (ficha.fotos || (ficha.capa ? [ficha.capa] : [])).map((f) => arquivos[`${pasta}/${f}`]).filter(Boolean),
@@ -59,6 +63,14 @@ export function ilustrar(produto, valores = valoresPadrao(produto), { quadro, mi
     // o desenho entra como detalhe quando há um texto para mostrar (ex.: gravação da plaquinha)
     const p = il?.texto && produto.parametros.find((x) => x.id === il.texto.param);
     const temTexto = p && ((ativo(p, valores) && String(valores[p.id]).trim()) || Object.keys(il.texto.vazio || {}).some((k) => Object.values(valores).includes(k)));
+    if (g.texto) {
+      // o nome acompanha o giro: o navegador deforma o texto para os cantos de cada quadro (giro.js)
+      const f = fonte(valores[g.texto.fonte]);
+      const texto = String(valores[g.texto.param] ?? '').trim();
+      const tam = Math.min(70, (364 * 1.6) / Math.max(texto.length, 1));
+      const nome = `<b class="giro-texto" style="--fonte:'${f.css}';--peso:${f.peso || 400}"><svg viewBox="0 0 364 84"><text x="182" y="44" text-anchor="middle" dominant-baseline="central" font-size="${tam.toFixed(1)}">${escapar(texto)}</text></svg></b>`;
+      return `<div class="giro giro-2" data-quadros="${g.quadros}" data-colunas="${g.colunas}" data-quadro="${q}" data-cantos='${JSON.stringify(produto.giroDados?.texto || [])}' style="--folha:url('${produto.giroUrl}');--m1:url('${produto.giroM1Url}');--m2:url('${produto.giroM2Url}');--c1:${filamento(valores[g.cor]).hex};--c2:${filamento(valores[g.cor2]).hex};--cols:${g.colunas};--lins:${linhas};--qx:${q % g.colunas};--qy:${Math.floor(q / g.colunas)}"><i>${nome}</i></div>`;
+    }
     const detalhe = mini && temTexto ? `<div class="giro-detalhe">${desenhar(produto, valores)}</div>` : '';
     return `<div class="giro" data-quadros="${g.quadros}" data-colunas="${g.colunas}" data-quadro="${q}" style="--folha:url('${produto.giroUrl}');--c1:${filamento(valores[g.cor]).hex};--cols:${g.colunas};--lins:${linhas};--qx:${q % g.colunas};--qy:${Math.floor(q / g.colunas)}"><i></i>${detalhe}</div>`;
   }
