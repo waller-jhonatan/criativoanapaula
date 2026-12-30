@@ -8,7 +8,7 @@
   "preco": null,
   "tamanho": "Cerca de 16 cm de altura",
   "credito": "Design: 游隼工作室 (MakerWorld).",
-  "fotos": ["foto-1.jpg", "foto-2.jpg"],
+  "fotos": ["foto-1.jpg", "foto-2.jpg", "foto-3.jpg"],
   "giro": { "arquivo": "giro.webp", "mascaras": ["giro-c1.webp", "giro-c2.webp"], "quadros": 60, "colunas": 10, "cor": "cor", "cor2": "cor_placas", "inicio": 53 },
   "original": {
     "arquivo": "Porta lapis mosntro.3mf",
