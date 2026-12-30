@@ -248,7 +248,7 @@ function paginaDetalhe(produto) {
       ${produto.fotosUrl.length ? `
       <div class="galeria" role="group" aria-label="Fotos e modelo 3D">
         ${produto.videoUrl
-          ? `<button class="mini mini-video ativo" data-foto-url="${h(produto.videoUrl)}" aria-label="Ver o vídeo"><img src="${h(produto.fotosUrl[0])}" alt=""><b>▶</b></button>`
+          ? `<button class="mini mini-video ativo" data-foto-url="${h(produto.videoUrl)}" aria-label="Ver o vídeo"><img src="${h(produto.videoCapaUrl || produto.fotosUrl[0])}" alt=""><b>▶</b></button>`
           : ''}
         ${(produto.capaSoNoCartao ? produto.fotosUrl.slice(1) : produto.fotosUrl).map((u, i) => `<button class="mini ${i === 0 && !produto.videoUrl ? 'ativo' : ''}" data-foto-url="${h(u)}" aria-label="Foto ${i + 1}"><img src="${h(u)}" alt=""></button>`).join('')}
         <button class="mini mini-3d" data-foto-url="" aria-label="${produto.sem3d ? 'Ver o desenho' : 'Ver em 3D'}">${icone.cubo}<span>${produto.giroUrl ? '360°' : produto.sem3d ? 'Cor' : '3D'}</span></button>
@@ -298,7 +298,7 @@ function paginaDetalhe(produto) {
   function verFoto(url) {
     const eVideo = !!url && url === produto.videoUrl;
     video.hidden = !eVideo;
-    if (eVideo) { if (!video.src) { video.poster = produto.fotosUrl[0]; video.src = url; } video.play().catch(() => {}); } else video.pause();
+    if (eVideo) { if (!video.src) { video.poster = produto.videoCapaUrl || produto.fotosUrl[0]; video.src = url; } video.play().catch(() => {}); } else video.pause();
     fotoGrande.hidden = !url || eVideo;
     if (url && !eVideo) fotoGrande.src = url;
     palco.classList.toggle('com-foto', !!url);

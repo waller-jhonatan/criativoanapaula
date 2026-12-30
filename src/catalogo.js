@@ -28,6 +28,7 @@ export const produtos = Object.entries(fichas)
       // vista 360°: uma folha de imagens da peça girando (ver README)
       // vídeo real do produto: toca na página de detalhes (a primeira foto continua sendo a capa)
       videoUrl: ficha.video ? arquivos[`${pasta}/${ficha.video}`] : null,
+      videoCapaUrl: (ficha.videoCapa && arquivos[`${pasta}/${ficha.videoCapa}`]) || null,
       giroUrl: ficha.giro ? arquivos[`${pasta}/${ficha.giro.arquivo}`] : null,
       // fotos reais do produto (arquivos na própria pasta); a primeira vira a capa
       fotosUrl: (ficha.fotos || (ficha.capa ? [ficha.capa] : [])).map((f) => arquivos[`${pasta}/${f}`]).filter(Boolean),

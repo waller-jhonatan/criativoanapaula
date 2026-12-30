@@ -173,7 +173,7 @@ recebe de volta o mesmo projeto com apenas:
 Placas, posições, suportes e configurações de impressão não são tocados. As miniaturas das placas
 dentro do arquivo continuam com as cores antigas até o projeto ser fatiado de novo.
 
-`"video": "video.mp4"` toca um vídeo do produto na página de detalhes, no lugar das fotos (a primeira foto continua sendo a capa do cartão).
+`"video": "video.mp4"` toca um vídeo do produto na página de detalhes, no lugar das fotos (a primeira foto continua sendo a capa do cartão). `"videoCapa"` é a imagem parada do vídeo (miniatura); sem ela, usa a primeira foto.
 
 `"fotoInteira": true` mostra a foto inteira, sem cortar (para artes com texto); `"fotoFundo"` é a cor que preenche as laterais.
 
