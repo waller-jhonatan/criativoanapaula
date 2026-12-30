@@ -63,33 +63,10 @@ function controle(p, v, amostra) {
   return '';
 }
 
-/** Reduz a imagem do cliente a uma miniatura que cabe no link do pedido (até ~6 mil letras). */
-async function reduzirImagem(arquivo) {
-  const bmp = await createImageBitmap(arquivo);
-  const tela = document.createElement('canvas');
-  for (const [lado, q] of [[220, 0.6], [180, 0.5], [150, 0.45], [120, 0.4], [96, 0.35], [72, 0.3]]) {
-    const e = Math.min(1, lado / Math.max(bmp.width, bmp.height));
-    tela.width = Math.max(1, Math.round(bmp.width * e));
-    tela.height = Math.max(1, Math.round(bmp.height * e));
-    const g = tela.getContext('2d');
-    g.fillStyle = '#fff'; g.fillRect(0, 0, tela.width, tela.height); // fundo branco no lugar da transparência
-    g.drawImage(bmp, 0, 0, tela.width, tela.height);
-    let url = tela.toDataURL('image/webp', q);
-    if (!url.startsWith('data:image/webp')) url = tela.toDataURL('image/jpeg', q);
-    const b64 = url.slice(url.indexOf(',') + 1);
-    if (b64.length <= 6000) return { url, codigo: (url.startsWith('data:image/webp') ? 'w' : 'j') + b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') };
-  }
-  return null;
-}
-
 export function paginaProduto(app, produto, consulta) {
   const doLink = Object.fromEntries(consulta);
   let valores = normalizar(produto, { ...valoresPadrao(produto), ...doLink });
   const pedido = consulta.get('pedido') ? limparTexto(consulta.get('pedido'), 16) : null;
-  // miniatura da imagem do cliente embutida no link (w = webp, j = jpeg, depois base64 seguro para URL)
-  const imgBruta = consulta.get('img') || '';
-  const imgLink = /^[wj][A-Za-z0-9_-]{20,16000}$/.test(imgBruta)
-    ? `data:image/${imgBruta[0] === 'w' ? 'webp' : 'jpeg'};base64,${imgBruta.slice(1).replace(/-/g, '+').replace(/_/g, '/')}` : null;
   const qtdLink = Math.max(1, Math.min(999, parseInt(consulta.get('qtd') || '1', 10) || 1));
   const forma = produto.parametros.filter((p) => p.tipo !== 'cor');
   const cores = produto.parametros.filter((p) => p.tipo === 'cor');
@@ -119,7 +96,6 @@ export function paginaProduto(app, produto, consulta) {
       <div class="producao">
         <span class="sobre">Pedido recebido</span>
         <strong>${h(pedido)} · ${qtdLink} ${qtdLink > 1 ? 'unidades' : 'unidade'}</strong>
-        ${imgLink ? `<figure class="img-pedido"><img src="${imgLink}" alt="Imagem enviada pelo cliente"><figcaption>Imagem enviada pelo cliente (miniatura). <a href="${imgLink}" download="${h(pedido)}-desenho.${imgLink.includes('webp') ? 'webp' : 'jpg'}">Baixar</a></figcaption></figure>` : ''}
         ${produto.sem3d ? `
         <p>Abra aqui o seu arquivo original <b>${h(produto.original.arquivo)}</b>. Ele volta igual, com as mesmas placas e configurações de impressão, mudando só o que o cliente pediu.</p>
         <ul class="impressao" id="mudancas"></ul>
@@ -328,7 +304,6 @@ export function paginaProduto(app, produto, consulta) {
 
   /* ---------- imagem do cliente (segue pela conversa; o site não guarda arquivos) ---------- */
   let imagemCliente = null;
-  let miniatura = null; // { codigo, url } — o que cabe no link do pedido
   const campoImagem = produto.parametros.find((p) => p.imagem);
   const imagemAtiva = () => (imagemCliente && campoImagem && ativo(campoImagem, valores) ? imagemCliente : null);
   const envio = app.querySelector('.envio-imagem');
@@ -343,14 +318,8 @@ export function paginaProduto(app, produto, consulta) {
       previa.querySelector('b').textContent = imagemCliente.name;
     };
     botao.addEventListener('click', () => entrada.click());
-    entrada.addEventListener('change', async () => {
-      const f = entrada.files[0];
-      if (!f || !f.type.startsWith('image/')) return;
-      imagemCliente = f; miniatura = null; mostrarImagem();
-      const m = await reduzirImagem(f).catch(() => null);
-      if (imagemCliente === f) miniatura = m;
-    });
-    previa.querySelector('[data-tirar]').addEventListener('click', () => { imagemCliente = null; miniatura = null; entrada.value = ''; mostrarImagem(); });
+    entrada.addEventListener('change', () => { const f = entrada.files[0]; if (f && f.type.startsWith('image/')) { imagemCliente = f; mostrarImagem(); } });
+    previa.querySelector('[data-tirar]').addEventListener('click', () => { imagemCliente = null; entrada.value = ''; mostrarImagem(); });
   }
 
   /* ---------- pedido ---------- */
@@ -378,11 +347,10 @@ export function paginaProduto(app, produto, consulta) {
   $('#enviar').addEventListener('click', () => {
     const codigo = novoCodigo();
     const quantidade = Math.max(1, Math.min(999, parseInt($('#qtd').value, 10) || 1));
-    const mini = imagemAtiva() ? miniatura : null;
-    const link = linkDoPedido(produto, valores, { pedido: codigo, qtd: quantidade, ...(mini ? { img: mini.codigo } : {}) });
+    const link = linkDoPedido(produto, valores, { pedido: codigo, qtd: quantidade });
     const texto = mensagem({
       produto, valores, codigo, quantidade, link,
-      imagem: imagemAtiva() ? (mini ? 'link' : 'conversa') : null,
+      imagem: !!imagemAtiva(),
       cliente: $('#cliente').value.trim(), obs: $('#obs').value.trim(), tamanho: tamanhoTexto,
     });
     const url = urlWhatsApp(texto);
@@ -397,9 +365,6 @@ export function paginaProduto(app, produto, consulta) {
     const podeImg = !!(img && navigator.canShare && navigator.canShare({ files: [img] }));
     $('#anexar-img').hidden = !podeImg;
     $('#aviso-img').hidden = !img || podeImg;
-    $('#aviso-img').textContent = mini
-      ? 'Uma miniatura da imagem já vai no link do pedido. Para o desenho ficar mais fiel, envie também a imagem original na conversa (clipe 📎).'
-      : 'Falta só a imagem: na conversa do WhatsApp, toque no clipe 📎 e envie a imagem do desenho.';
 
     // Arquivo 3D para anexar na conversa (celulares com compartilhamento de arquivos)
     arquivo = null;

@@ -111,7 +111,7 @@
       "padrao": "",
       "max": 80,
       "opcional": true,
-      "vazio": "Sem descrição (ver a imagem)",
+      "vazio": "Vou enviar a imagem na conversa",
       "quando": {
         "tema": [
           "outro"
