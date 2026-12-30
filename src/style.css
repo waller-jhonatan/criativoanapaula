@@ -380,7 +380,7 @@ video.palco-foto { background: #000; position: relative; }
 .giro-2 i::after { -webkit-mask-image: var(--m1); mask-image: var(--m1); }
 .giro-2 i::before { content: ''; position: absolute; inset: 0; background: color-mix(in srgb, var(--c2) 90%, #fff); mix-blend-mode: multiply;
   -webkit-mask: var(--m2) var(--pos) / var(--tam) no-repeat; mask: var(--m2) var(--pos) / var(--tam) no-repeat; transition: background-color 0.2s; }
-.giro-texto { position: absolute; left: 0; top: 0; width: 364px; height: 84px; transform-origin: 0 0; visibility: hidden; pointer-events: none; z-index: 1; }
+.giro-texto { font-style: normal; position: absolute; left: 0; top: 0; width: 364px; height: 84px; transform-origin: 0 0; visibility: hidden; pointer-events: none; z-index: 1; }
 .giro-texto svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 2.5px 0 rgba(12, 8, 30, 0.32)) drop-shadow(0 4px 3px rgba(12, 8, 30, 0.25)); }
 .giro-texto text { fill: color-mix(in srgb, var(--c2) 88%, #000); font-family: var(--fonte); font-weight: var(--peso); transition: fill 0.2s; }
 

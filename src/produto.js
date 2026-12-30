@@ -203,13 +203,16 @@ export function paginaProduto(app, produto, consulta) {
     el.innerHTML = l.map((x) => `<li>${h(x)}</li>`).join('');
   }
 
-  async function gerar() {
+  async function gerar(mudou) {
     if (produto.sem3d) {
       palco.classList.add('palco-ilustra');
       // mantém o ângulo em que a pessoa deixou a peça ao trocar a cor ou o texto
       const antes = palco.querySelector('.giro');
-      palco.innerHTML = ilustrar(produto, valores, { quadro: antes ? +antes.dataset.quadro : undefined });
-      if (antes?.dataset.mexeu) palco.querySelector('.giro').dataset.mexeu = '1';
+      // ...mas ao trocar o nome ou a letra a peça volta de frente, para a mudança aparecer
+      const t = produto.giro?.texto;
+      const deFrente = t && (mudou === t.param || mudou === t.fonte);
+      palco.innerHTML = ilustrar(produto, valores, { quadro: antes && !deFrente ? +antes.dataset.quadro : undefined });
+      if (antes?.dataset.mexeu || deFrente) palco.querySelector('.giro').dataset.mexeu = '1';
       if (produto.tamanho) { const el = $('#tamanho'); el.hidden = false; el.textContent = produto.tamanho; }
       mudancas();
       return;
@@ -248,7 +251,7 @@ export function paginaProduto(app, produto, consulta) {
         campo.querySelector('.contador').textContent = `${String(v).length}/${p.max}`;
         app.querySelectorAll('.fonte-amostra').forEach((a) => (a.textContent = v.trim() || 'Abc'));
       }
-      gerar();
+      gerar(id);
       return;
     }
     if (p.tipo === 'cor') {
