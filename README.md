@@ -87,13 +87,13 @@ Regras:
   Parâmetros do tipo `cor` não vão para o modelo (só pintam a prévia e entram no pedido).
 - `partes` é opcional e serve para peças de mais de uma cor. O `.scad` precisa ter a variável
   `part` e desenhar só aquela parte quando `part == "<id>"` (e tudo quando `part == "all"`).
-  Veja `produtos/chaveiro-nome/modelo.scad`.
+  Veja `produtos/chaveiro-nome-tema/modelo.scad`.
 - `preco` é opcional. Sem ele aparece "Combinado no WhatsApp".
 - `fotos` é opcional: fotos reais da peça, na mesma pasta (ex.: `"fotos": ["foto1.jpg", "foto2.jpg"]`,
   em `.jpg`, `.png` ou `.webp`). A primeira vira a capa do cartão na home e todas aparecem na galeria
   da tela de detalhes, ao lado do modelo 3D. Sem fotos, o cartão mostra a imagem gerada do modelo.
 - `textmetrics()` está ligado: dá para medir o texto e fazê-lo caber numa largura/altura
-  (veja `produtos/plaquinha-nome/modelo.scad`).
+  (veja `produtos/chaveiro-nome-tema/modelo.scad`).
 
 ### Produto pronto (sem personalização de forma)
 
@@ -150,7 +150,7 @@ múltiplas de 0,42 mm e nenhum detalhe mais fino que 0,45 mm.
 ## Testar um link de pedido
 
 Qualquer página de produto com `&pedido=TESTE` no endereço mostra os botões de download:
-`#/p/chaveiro-nome/personalizar?nome=Ana&pedido=TESTE`
+`#/p/chaveiro-nome-tema/personalizar?nome=Ana&pedido=TESTE`
 
 ## Créditos e licenças
 
