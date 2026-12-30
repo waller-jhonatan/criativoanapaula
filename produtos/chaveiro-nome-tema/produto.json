@@ -1,13 +1,15 @@
 {
   "nome": "Chaveiro de nome com desenho",
-  "resumo": "O nome em relevo com unicórnio e flores ou controle de videogame.",
-  "descricao": "Chaveiro em duas cores com o nome em relevo e um desenho na ponta: unicórnio com flores ou controle de videogame. O contorno acompanha o nome, então cada peça sai única. Bom para mochila, lancheira, chave de casa e lembrancinha de festa.",
+  "resumo": "O nome em relevo com unicórnio, videogame ou o desenho que você quiser.",
+  "descricao": "Chaveiro em duas cores com o nome em relevo e um desenho na ponta: unicórnio com flores, controle de videogame ou o desenho que você pedir (mande a imagem ou descreva). O contorno acompanha o nome, então cada peça sai única. Bom para mochila, lancheira, chave de casa e lembrancinha de festa.",
   "categoria": "Acessórios",
   "tipo": "parametrico",
   "modelo": "modelo.scad",
   "ordem": 3.5,
   "preco": null,
+  "tamanho": "De 6 a 12 cm, conforme o nome",
   "fotos": ["foto-1.jpg"],
+  "vitrine": { "mostra": true },
   "partes": [
     { "id": "base", "rotulo": "Base", "cor": "cor_base" },
     { "id": "letters", "rotulo": "Nome e desenho", "cor": "cor_letras" }
@@ -18,8 +20,11 @@
       "opcoes": [
         { "valor": "unicornio", "rotulo": "Unicórnio e flores" },
         { "valor": "controle", "rotulo": "Videogame" },
-        { "valor": "nenhum", "rotulo": "Só o nome" }
+        { "valor": "nenhum", "rotulo": "Só o nome" },
+        { "valor": "outro", "rotulo": "Do meu jeito" }
       ] },
+    { "id": "descricao", "tipo": "texto", "rotulo": "Como você quer o desenho", "padrao": "", "max": 80, "opcional": true, "vazio": "Vou enviar a imagem na conversa", "quando": { "tema": ["outro"] },
+      "ajuda": "Descreva o desenho (ex.: bola de futebol, dinossauro, coração) ou deixe em branco e envie a imagem na conversa do WhatsApp depois de fazer o pedido. A prévia mostra só o nome; o desenho é feito à parte." },
     { "id": "fonte", "tipo": "fonte", "rotulo": "Estilo da letra", "padrao": "Lilita One" },
     { "id": "cor_base", "tipo": "cor", "rotulo": "Cor da base", "padrao": "roxo" },
     { "id": "cor_letras", "tipo": "cor", "rotulo": "Cor do nome e do desenho", "padrao": "branco" }

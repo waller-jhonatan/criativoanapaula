@@ -285,7 +285,7 @@ export function paginaProduto(app, produto, consulta) {
 
   /* ---------- pedido ---------- */
   const folha = $('#folha');
-  const textoObrigatorio = () => produto.parametros.find((p) => p.tipo === 'texto' && ativo(p, valores) && !String(valores[p.id]).trim());
+  const textoObrigatorio = () => produto.parametros.find((p) => p.tipo === 'texto' && !p.opcional && ativo(p, valores) && !String(valores[p.id]).trim());
   let arquivo = null;
 
   $('#pedir').addEventListener('click', () => {

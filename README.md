@@ -184,6 +184,8 @@ imagens (`giro.webp`, 24 quadros em 6 colunas) renderizada em branco a partir do
 tinge com a cor escolhida e o cliente arrasta para girar. Só as imagens vão para o site, não o modelo.
 `"inicio"` é o quadro mostrado no cartão.
 
+Um campo de texto com `"opcional": true` pode ficar em branco no pedido.
+
 Campos com `"quando": { "outro_campo": ["valor"] }` só aparecem (e só valem) se a outra escolha tiver
 um dos valores listados.
 

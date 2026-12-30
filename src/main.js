@@ -80,7 +80,7 @@ let fila = Promise.resolve();
 function miniatura(produto) {
   if (!miniaturas.has(produto.id)) {
     miniaturas.set(produto.id, (fila = fila.catch(() => {}).then(async () => {
-      const partes = await construir(produto, valoresPadrao(produto));
+      const partes = await construir(produto, valoresPadrao(produto), { vitrine: true });
       const v = new Viewer(document.createElement('div'), { interativo: false, girar: false, mesa: false, tamanho: { w: 520, h: 520 } });
       v.mostrar(partes, { reenquadrar: true });
       const url = v.foto();
@@ -171,7 +171,7 @@ function paginaInicial() {
 
   let viewer, vivo = true;
   const palco = app.querySelector('#palco-heroi');
-  construir(vitrine, valoresPadrao(vitrine)).then((partes) => {
+  construir(vitrine, valoresPadrao(vitrine), { vitrine: true }).then((partes) => {
     if (!vivo) return;
     palco.innerHTML = '';
     viewer = new Viewer(palco, { mesa: false });
@@ -320,7 +320,7 @@ function paginaDetalhe(produto) {
     if (produto.tamanho) { const el = app.querySelector('#tamanho'); el.hidden = false; el.textContent = produto.tamanho; }
     return () => {};
   }
-  construir(produto, valores).then((partes) => {
+  construir(produto, valores, { vitrine: true }).then((partes) => {
     if (!vivo) return;
     palco.innerHTML = '';
     viewer = new Viewer(palco);
@@ -328,7 +328,7 @@ function paginaDetalhe(produto) {
     const mm = (n) => (Math.round(n * 10) / 10).toString().replace('.', ',');
     const el = app.querySelector('#tamanho');
     el.hidden = false;
-    el.textContent = `${produto.personalizavel ? 'Exemplo: ' : ''}${mm(t.x)} × ${mm(t.y)} × ${mm(t.z)} mm`;
+    el.textContent = produto.tamanho || `${produto.personalizavel ? 'Exemplo: ' : ''}${mm(t.x)} × ${mm(t.y)} × ${mm(t.z)} mm`;
   }).catch(() => { if (vivo) palco.innerHTML = '<div class="carregando"><span>Não foi possível carregar a prévia 3D neste aparelho.</span></div>'; });
   return () => { vivo = false; viewer?.destruir(); };
 }

@@ -129,6 +129,7 @@ export function limparTexto(s, max = 20) {
 }
 
 export function textoValor(p, v) {
+  if (p.tipo === 'texto' && !String(v ?? '').trim() && p.vazio) return p.vazio;
   if (p.tipo === 'numero') return `${String(v).replace('.', ',')} ${p.unidade || ''}`.trim();
   if (p.tipo === 'booleano') return v ? 'Sim' : 'Não';
   if (p.tipo === 'opcao') return p.opcoes.find((o) => o.valor === v)?.rotulo ?? String(v);
@@ -144,7 +145,7 @@ const cacheFixos = new Map();
  * Retorna [{ id, rotulo, cor (hex), posicoes (Float32Array) }].
  * inteiro=true devolve a peça numa malha só (para o STL).
  */
-export async function construir(produto, valores, { inteiro = false } = {}) {
+export async function construir(produto, valores, { inteiro = false, vitrine = false } = {}) {
   const partes = inteiro ? [{ id: null, rotulo: 'Peça', cor: produto.partes[0].cor }] : produto.partes;
   const cor = (parte) => filamento(valores[parte.cor]).hex;
 
@@ -160,6 +161,7 @@ export async function construir(produto, valores, { inteiro = false } = {}) {
   const scad = await modelos[`${produto.pasta}/${produto.modelo}`]();
   const defs = {};
   for (const p of produto.parametros) if (p.tipo !== 'cor') defs[p.id] = valores[p.id];
+  if (vitrine && produto.vitrine) Object.assign(defs, produto.vitrine); // exemplos extras só na apresentação
   const extras = (produto.arquivos || []).map((nome) => ({ nome, url: new URL(arquivos[`${produto.pasta}/${nome}`], document.baseURI).href }));
   const buffers = await gerarSTL({ scad, defs, partes: partes.map((p) => p.id), arquivos: extras });
   return partes.map((p, i) => ({ id: p.id, rotulo: p.rotulo, cor: cor(p), posicoes: lerSTL(buffers[i]), bruto: buffers[i] }));
