@@ -1,0 +1,27 @@
+{
+  "nome": "Chaveiro de nome com desenho",
+  "resumo": "O nome em relevo com unicórnio e flores ou controle de videogame.",
+  "descricao": "Chaveiro em duas cores com o nome em relevo e um desenho na ponta: unicórnio com flores ou controle de videogame. O contorno acompanha o nome, então cada peça sai única. Bom para mochila, lancheira, chave de casa e lembrancinha de festa.",
+  "categoria": "Acessórios",
+  "tipo": "parametrico",
+  "modelo": "modelo.scad",
+  "ordem": 3.5,
+  "preco": null,
+  "fotos": ["foto-1.jpg"],
+  "partes": [
+    { "id": "base", "rotulo": "Base", "cor": "cor_base" },
+    { "id": "letters", "rotulo": "Nome e desenho", "cor": "cor_letras" }
+  ],
+  "parametros": [
+    { "id": "nome", "tipo": "texto", "rotulo": "Nome", "padrao": "Helena", "max": 14 },
+    { "id": "tema", "tipo": "opcao", "rotulo": "Desenho", "padrao": "unicornio",
+      "opcoes": [
+        { "valor": "unicornio", "rotulo": "Unicórnio e flores" },
+        { "valor": "controle", "rotulo": "Videogame" },
+        { "valor": "nenhum", "rotulo": "Só o nome" }
+      ] },
+    { "id": "fonte", "tipo": "fonte", "rotulo": "Estilo da letra", "padrao": "Lilita One" },
+    { "id": "cor_base", "tipo": "cor", "rotulo": "Cor da base", "padrao": "roxo" },
+    { "id": "cor_letras", "tipo": "cor", "rotulo": "Cor do nome e do desenho", "padrao": "branco" }
+  ]
+}
