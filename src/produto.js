@@ -364,7 +364,9 @@ export function paginaProduto(app, produto, consulta) {
     const img = imagemAtiva();
     const podeImg = !!(img && navigator.canShare && navigator.canShare({ files: [img] }));
     $('#anexar-img').hidden = !podeImg;
-    $('#aviso-img').hidden = !img || podeImg;
+    const lembrete = produto.parametros.find((p) => p.lembrete && ativo(p, valores));
+    $('#aviso-img').hidden = !(lembrete || (img && !podeImg));
+    if (lembrete) $('#aviso-img').textContent = lembrete.lembrete;
 
     // Arquivo 3D para anexar na conversa (celulares com compartilhamento de arquivos)
     arquivo = null;

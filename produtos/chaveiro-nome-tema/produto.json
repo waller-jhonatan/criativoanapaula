@@ -1,7 +1,7 @@
 {
   "nome": "Chaveiro de nome com desenho",
   "resumo": "O nome em relevo com um desenho pronto ou o desenho que você quiser.",
-  "descricao": "Chaveiro em duas cores com o nome em relevo e um desenho na ponta: escolha um dos desenhos prontos (unicórnio, videogame, coração, estrela, bola e outros) ou peça do seu jeito, mandando uma imagem ou descrevendo. O contorno acompanha o nome, então cada peça sai única. Bom para mochila, lancheira, chave de casa e lembrancinha de festa.",
+  "descricao": "Chaveiro em duas cores com o nome em relevo e um desenho na ponta: escolha um dos desenhos prontos (unicórnio, videogame, coração, estrela, bola e outros) ou peça do seu jeito, descrevendo o desenho e mandando a imagem pelo WhatsApp. O contorno acompanha o nome, então cada peça sai única. Bom para mochila, lancheira, chave de casa e lembrancinha de festa.",
   "categoria": "Acessórios",
   "tipo": "parametrico",
   "modelo": "modelo.scad",
@@ -99,7 +99,7 @@
           "valor": "outro",
           "rotulo": "Do meu jeito",
           "destaque": true,
-          "descricao": "Mande uma imagem ou descreva o desenho que você quer"
+          "descricao": "Descreva o desenho e mande a imagem pelo WhatsApp"
         }
       ],
       "estilo": "grade"
@@ -117,8 +117,8 @@
           "outro"
         ]
       },
-      "ajuda": "Descreva o desenho (ex.: dinossauro, carrinho, bailarina) ou envie uma imagem do seu aparelho. A prévia mostra só o nome; o desenho é feito à parte.",
-      "imagem": true
+      "ajuda": "Descreva o desenho (ex.: dinossauro, carrinho, bailarina). Se tiver uma imagem de como quer, envie na conversa do WhatsApp logo depois de fazer o pedido. A prévia mostra só o nome; o desenho é feito à parte.",
+      "lembrete": "Quer o desenho igual a uma imagem? Envie a imagem agora na conversa do WhatsApp (toque no clipe 📎)."
     },
     {
       "id": "fonte",
